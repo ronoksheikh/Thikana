@@ -10,7 +10,7 @@ A small multilingual address classifier written in Rust. Find district and locat
 
 <sub>One local run on a MacBook Air M4 with Thikana-Base, single-threaded inference, and four repeated short inputs. Initialization measures model loading, not application boot; HTTP and network time are excluded.</sub>
 
-[Quick start](#quick-start) · [Models](#models) · [Benchmarks](#benchmarks) · [Cloudflare](#deploy-to-cloudflare) · [WebAssembly](#webassembly) · [Contributing](#contributing)
+[Try the demo](https://ronoksheikh.github.io/Thikana/) · [Quick start](#quick-start) · [Models](#models) · [Benchmarks](#benchmarks) · [Cloudflare](#deploy-to-cloudflare) · [WebAssembly](#webassembly) · [Contributing](#contributing)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ronoksheikh/Thikana/tree/main/deploy/cloudflare)
 
@@ -44,6 +44,12 @@ Each row is one local run cycling through four repeated short English, Bengali, 
 ```sh
 ./target/release/thikana benchmark --model models/Thikana-Base-v3.int8 --iterations 1000000
 ```
+
+## Try it in your browser
+
+[**Open the live demo →**](https://ronoksheikh.github.io/Thikana/)
+
+Enter an address to see district matches, location clues, and uncertainty. The model runs in your browser; the address is not sent to a server.
 
 ## Quick start
 
@@ -179,7 +185,7 @@ cp models/Thikana-Base-v3.int8 examples/cloudflare/model.bin
 bun examples/browser/serve.ts
 ```
 
-Open `http://127.0.0.1:8788` for the browser demo. The page loads the WASM module and model once; predictions run locally. The deployable [Cloudflare Worker package](deploy/cloudflare/) includes prebuilt WASM and model weights.
+Open `http://127.0.0.1:8788` for the local browser example. The [live demo](https://ronoksheikh.github.io/Thikana/) uses the checked-in WebAssembly and model files in `docs/demo/`; run `./scripts/build-demo.sh` to refresh them from the Worker package. The page loads the WASM module and model once; predictions run locally. The deployable [Cloudflare Worker package](deploy/cloudflare/) includes prebuilt WASM and model weights.
 
 ## Training and evaluation
 

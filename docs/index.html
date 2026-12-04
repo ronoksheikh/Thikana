@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Thikana, a small multilingual Bangladesh address classifier. Your address stays in your browser.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Thikana — Bangladesh address detection, in your browser</title>
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="nav wrap">
+    <a class="brand" href="./" aria-label="Thikana home"><span class="brand-mark">ঠি</span><span>Thikana<small>ঠিকানা</small></span></a>
+    <a class="github" href="https://github.com/ronoksheikh/Thikana">View on GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow"><span class="dot"></span> AN OPEN-SOURCE RUST PROJECT</div>
+      <h1>Addresses are messy.<br><em>Finding the district</em><br>doesn’t have to be.</h1>
+      <p>Try Thikana on a Bangladesh address in English, বাংলা, or a little bit of both. It runs right here in your browser.</p>
+    </section>
+    <section class="workspace" aria-label="Address detection demo">
+      <div class="input-panel">
+        <div class="section-heading"><div><span class="step">01 / INPUT</span><h2>Enter an address</h2></div><span class="language">EN <span>✳</span> বাংলা</span></div>
+        <form id="form">
+          <label for="address">Bangladesh address</label>
+          <textarea id="address" rows="4" placeholder="e.g. mirpur dhka or রাজশাহী বাংলাদেশ" spellcheck="false" required></textarea>
+          <div class="input-meta"><span>Spelling mistakes are welcome.</span><span id="count">0 / 4,096 bytes</span></div>
+          <button id="detect" type="submit" disabled><span id="button-text">Loading model…</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="try"><span>OR TRY AN EXAMPLE</span><div class="chips">
+          <button type="button" data-example="Savar Dhaka 1340">Savar, Dhaka <span>↗</span></button>
+          <button type="button" data-example="রাজশাহী বাংলাদেশ">রাজশাহী <span>↗</span></button>
+          <button type="button" data-example="dhka rajshahi">Two districts <span>↗</span></button>
+          <button type="button" data-example="house 15 road 2">Unknown <span>↗</span></button>
+        </div></div>
+      </div>
+      <div class="result-panel">
+        <div class="section-heading"><div><span class="step">02 / RESULT</span><h2>What we found</h2></div><span class="result-icon" aria-hidden="true">✳</span></div>
+        <div id="result" class="result empty" aria-live="polite"><div class="empty-mark">⌁</div><h3>Your result will appear here.</h3><p>Enter an address or pick an example to give it a try.</p></div>
+        <div class="privacy"><span aria-hidden="true">◉</span><p><strong>Your address stays here.</strong><br>The model runs locally in your browser. The address isn’t sent to a server.</p></div>
+      </div>
+    </section>
+    <div class="footnote"><span class="status"><span class="dot" id="status-dot"></span><span id="status">Loading the model</span></span><span>64 DISTRICTS <i>·</i> BUILT WITH RUST <i>·</i> RUNS LOCALLY</span></div>
+    <section class="about"><p class="about-label">A LITTLE CONTEXT</p><p>Thikana looks for district names and geographic clues in unstructured addresses. Results can be uncertain; location and postcode matches are candidates, not proof of a destination. <a href="https://github.com/ronoksheikh/Thikana/blob/main/docs/results.md">See the evaluation ↗</a></p></section>
+  </main>
+  <footer class="wrap"><span>THIKANA <span class="footer-bn">ঠিকানা</span></span><span>Made by <a href="https://github.com/ronoksheikh">Ronok Sheikh</a> · <a href="https://github.com/ronoksheikh/Thikana">Open source on GitHub ↗</a></span></footer>
+</body>
+</html>
