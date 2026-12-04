@@ -2,9 +2,9 @@
 
 # Thikana
 
-**ঠিকানা · Find the Bangladesh district in an address.**
+**ঠিকানা · A small neural network for Bangladesh addresses.**
 
-A small multilingual address classifier written in Rust. Find district and location clues in English, বাংলা, romanized Bengali, and mixed-language addresses. Run it locally, through an HTTP API, or in WebAssembly.
+Thikana is a multilingual neural network model written in Rust for fast Bangladesh district detection. It understands address clues in English, বাংলা, romanized Bengali, and mixed-language text. Run it in a browser, Cloudflare Workers, or a native application.
 
 **Written in Rust · 1 million short addresses in 9.74 seconds · 8.07 ms model + index initialization**
 
@@ -26,7 +26,7 @@ Created by [Ronok Sheikh](https://github.com/ronoksheikh). Contributions are wel
 - **64 districts and Unknown:** English and Bengali names with stable district IDs.
 - **Multilingual:** Bengali, English, mixed text, and common spelling mistakes.
 - **Location clues:** upazila, thana, and postcode candidates, plus ordered district mentions.
-- **Small and portable:** trained INT8 models, Rust inference, WebAssembly, and no inference-time network or database.
+- **Small and portable:** trained INT8 neural network models, fast Rust inference, and WebAssembly. No network or database is needed for inference.
 - **Useful interfaces:** CLI, Rust library, HTTP API, browser, and Cloudflare Workers.
 
 ## Benchmarks
