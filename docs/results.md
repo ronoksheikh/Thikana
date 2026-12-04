@@ -120,3 +120,5 @@ V5 FP32 and INT8 decisions differed on 2/6,362 known-name examples, 1/1,516 loca
 A one-million-call run after the shared-name spelling change measured Base-v3 at 9.639595 seconds for the warm throughput loop, P50 14.541 µs, P95 17.666 µs, P99 21.958 µs, and 3.497 ms model and index initialization. This was one single-threaded native run on the MacBook Air M4 using four repeated short inputs; the timing excludes HTTP and application startup.
 
 V5 SHA-256: FP32 `e33b5a8a696d6cfce479e4a4b3c9d74ed1a83b925a0bd4a776e8f164424dcb84`; INT8 `f23e5ba52665c21e321a79ffd457a6c4c9d08c4bfefcdbff5f479c6339f54a74`.
+
+A later single-threaded native run of the current guarded inference implementation on the MacBook Air M4 measured one million calls with four repeated short inputs: Base-v3 9.741 seconds (P95 17.583 µs), Base 9.339 seconds (P95 17.708 µs), Tiny 9.195 seconds (P95 17.375 µs), and Nano 9.025 seconds (P95 17.292 µs). Percentiles were collected in a separate loop. The throughput timings exclude model loading, HTTP and network; these local samples do not measure real-world accuracy or Cloudflare Worker performance.

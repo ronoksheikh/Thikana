@@ -6,7 +6,7 @@
 
 A small multilingual address classifier written in Rust. Find district and location clues in English, বাংলা, romanized Bengali, and mixed-language addresses. Run it locally, through an HTTP API, or in WebAssembly.
 
-**Written in Rust · 1 million short addresses in 9.64 seconds · 3.50 ms model + index initialization**
+**Written in Rust · 1 million short addresses in 9.74 seconds · 8.07 ms model + index initialization**
 
 <sub>One local run on a MacBook Air M4 with Base-v3, single-threaded inference, and four repeated short inputs. Initialization measures model loading, not application boot; HTTP and network time are excluded.</sub>
 
@@ -29,8 +29,24 @@ Created by [Ronok Sheikh](https://github.com/ronoksheikh). Contributions are wel
 - **Small and portable:** trained INT8 models, Rust inference, WebAssembly, and no inference-time network or database.
 - **Useful interfaces:** CLI, Rust library, HTTP API, browser, and Cloudflare Workers.
 
-## Quick start
+## Benchmarks
 
+Measured on a **MacBook Air M4**, using the current INT8 models and single-threaded native inference:
+
+| Model | Size | 1 million addresses | Addresses / second | Warm P95 |
+| --- | ---: | ---: | ---: | ---: |
+| [Thikana-Base-v3](models/Thikana-Base-v3.int8) | 849 KiB | **9.741 s** | 102,660 | 17.583 µs |
+| [Thikana-Base](models/Thikana-Base.int8) | 849 KiB | **9.339 s** | 107,082 | 17.708 µs |
+| [Thikana-Tiny](models/Thikana-Tiny.int8) | 589 KiB | **9.195 s** | 108,753 | 17.375 µs |
+| [Thikana-Nano](models/Thikana-Nano.int8) | 329 KiB | **9.025 s** | 110,800 | 17.292 µs |
+
+Each row is one local run cycling through four repeated short English, Bengali, mixed, and unknown inputs. The throughput loop excludes model loading, HTTP, and network time; P95 comes from a separate timing loop. Longer addresses, other machines, and Cloudflare Workers will differ. These timings do not measure accuracy.
+
+```sh
+./target/release/thikana benchmark --model models/Thikana-Base-v3.int8 --iterations 1000000
+```
+
+## Quick start
 
 ```sh
 git clone https://github.com/ronoksheikh/Thikana.git
@@ -89,6 +105,7 @@ Inputs without enough geographic evidence return `status: "unknown"` and a `reas
 
 | Model | Embedding dimensions | INT8 file | Training |
 | --- | ---: | ---: | --- |
+| [Base](models/Thikana-Base.int8) | 48 | 849 KiB | 2 million generated examples, 20 epochs |
 | [Base-v3](models/Thikana-Base-v3.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs |
 | [Base-v4](models/Thikana-Base-v4.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs, parallel batches |
 | [Base-v5](models/Thikana-Base-v5.int8) | 48 | 849 KiB | Base-v3 continued with parallel batches; best checkpoint at epoch 2 |
@@ -98,14 +115,6 @@ Inputs without enough geographic evidence return `status: "unknown"` and a `reas
 Download the linked trained weights directly; training is not required to use them. The CLI uses `models/Thikana-Base-v3.int8` by default. Checksums are in [`models/SHA256SUMS`](models/SHA256SUMS). Each model started from randomly initialized weights. FP32 files are also available in [`models/`](models/), and the earlier model files can be downloaded from [Releases](https://github.com/ronoksheikh/Thikana/releases).
 
 The models are evaluated on generated data derived from public geographic sources. Some evaluation records overlap the evidence index, and no representative customer-address test set has been measured. Results include both **precision and coverage**; see [the evaluation report](docs/results.md) for the data, methods, and mistakes.
-
-## Benchmarks
-
-On the MacBook Air M4, Base-v3 processed one million short inputs in **9.640 seconds** in a warm native loop. The same run measured a warm P95 of **17.666 µs** and model plus index initialization of **3.497 ms**. The inputs repeat four short examples; HTTP, network, and application startup are outside the measurement.
-
-```sh
-./target/release/thikana benchmark --model models/Thikana-Base-v3.int8 --iterations 1000000
-```
 
 ## How it works
 
