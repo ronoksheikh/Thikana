@@ -11,6 +11,7 @@ struct Source {
 }
 #[derive(Deserialize)]
 struct Place {
+    id: String,
     kind: String,
     code: String,
     name: String,
@@ -32,6 +33,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         serde_json::from_str(include_str!("../../../../data/districts.json"))?;
     let src: Source = serde_json::from_slice(&fs::read("data/source/hedaet-places.json")?)?;
     let mut entries: BTreeMap<String, (u64, u64)> = BTreeMap::new();
+    let mut detail_rows: BTreeSet<String> = BTreeSet::new();
     let mut insert =
         |raw: &str, class: usize, district: bool| -> Result<(), Box<dyn std::error::Error>> {
             let mut key = String::new();
@@ -49,6 +51,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for p in src.records {
         if let Some(class) = ds.iter().position(|d| d.0 == p.code) {
             let district = p.kind == "district";
+            if p.kind == "upazila" || p.kind == "thana" {
+                for raw in std::iter::once(&p.name)
+                    .chain(std::iter::once(&p.bn))
+                    .chain(p.aliases.iter())
+                {
+                    let mut key = String::new();
+                    normalize(raw, &mut key)?;
+                    if key.chars().count() >= 3 && key.split_whitespace().count() <= 4 {
+                        let clean = |s: &str| s.replace(['\t', '\r', '\n'], " ");
+                        detail_rows.insert(format!(
+                            "{}\t{}\t{}\t{}\t{}\t{}\t{}",
+                            key,
+                            p.kind,
+                            clean(&p.id),
+                            clean(&p.code),
+                            clean(&p.name),
+                            clean(&p.bn),
+                            clean(p.postal.as_deref().filter(|s| !s.is_empty()).unwrap_or("-"))
+                        ));
+                    }
+                }
+            }
             insert(&p.name, class, district)?;
             insert(&p.bn, class, district)?;
             for alias in &p.aliases {
@@ -144,6 +168,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ));
     }
     fs::write("data/location-lexicon.tsv", out)?;
+    fs::write(
+        "data/location-details.tsv",
+        format!(
+            "{}\n",
+            detail_rows.into_iter().collect::<Vec<_>>().join("\n")
+        ),
+    )?;
     let mut foreign = BTreeSet::new();
     for path in [
         "data/source/countries-en.json",

@@ -110,6 +110,27 @@ pub struct DistrictMention {
     pub matched_text: String,
     pub match_type: &'static str,
 }
+/// A source record whose name occurs in the address; this is a candidate.
+#[derive(Debug, Clone, Serialize)]
+pub struct LocationEvidence {
+    pub kind: String,
+    pub name: String,
+    pub name_bn: String,
+    pub location_id: String,
+    pub district_id: String,
+    pub matched_text: String,
+    pub ambiguous: bool,
+    pub associated_postcode: Option<String>,
+    pub associated_postcode_disputed: bool,
+    pub source: &'static str,
+}
+/// Four digits matching a postal code; they could also be an address number.
+#[derive(Debug, Clone, Serialize)]
+pub struct PostcodeEvidence {
+    pub code: String,
+    pub district_ids: Vec<String>,
+    pub disputed: bool,
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct Prediction {
     pub district: Option<String>,
@@ -124,6 +145,10 @@ pub struct Prediction {
     pub model_version: String,
     pub candidates: Vec<Candidate>,
     pub districts: Vec<DistrictMention>,
+    pub locations: Vec<LocationEvidence>,
+    pub postcode_candidates: Vec<PostcodeEvidence>,
+    /// True when bounded evidence collection skipped potential items.
+    pub evidence_truncated: bool,
     pub reason: &'static str,
 }
 
@@ -306,6 +331,38 @@ impl Thikana {
         let p = s.probabilities[first];
         let margin = p - s.probabilities[second];
         let evidence = evidence::analyze(&s.normalized);
+        let locations = evidence
+            .places
+            .iter()
+            .map(|m| LocationEvidence {
+                kind: m.place.kind.into(),
+                name: m.place.name.into(),
+                name_bn: m.place.name_bn.into(),
+                location_id: m.place.id.into(),
+                district_id: m.place.district_id.into(),
+                matched_text: m.text.into(),
+                ambiguous: m.ambiguous,
+                associated_postcode: if m.place.postal.is_empty() {
+                    None
+                } else {
+                    Some(m.place.postal.into())
+                },
+                associated_postcode_disputed: m.postcode_disputed,
+                source: "bangladesh-locations-dataset@0d3116a7",
+            })
+            .collect();
+        let postcode_candidates = evidence
+            .postcodes
+            .iter()
+            .map(|p| PostcodeEvidence {
+                code: p.code.into(),
+                district_ids: (0..64)
+                    .filter(|i| p.owners & (1u64 << i) != 0)
+                    .map(|i| format!("BD-{:02}", i + 1))
+                    .collect(),
+                disputed: p.disputed,
+            })
+            .collect();
         let districts: Vec<DistrictMention> = evidence
             .mentions
             .iter()
@@ -343,12 +400,15 @@ impl Thikana {
         let accepted = !multiple
             && !evidence.disputed
             && !evidence.foreign
+            && !evidence.fuzzy_truncated
             && evidence_ok
             && first < 64
             && p >= self.config.min_probability
             && margin >= self.config.min_margin;
         let reason = if multiple {
             "multiple_district_mentions"
+        } else if evidence.fuzzy_truncated {
+            "evidence_limit_exceeded"
         } else if evidence.foreign {
             "foreign_country_evidence"
         } else if evidence.disputed {
@@ -414,6 +474,9 @@ impl Thikana {
             model_version: self.config.model_version.clone(),
             candidates,
             districts,
+            locations,
+            postcode_candidates,
+            evidence_truncated: evidence.fuzzy_truncated || evidence.details_truncated,
             reason,
         })
     }
@@ -605,6 +668,29 @@ mod model_tests {
         assert!(m.validate().is_err());
         m.config.districts[1].id = "BD-2".into();
         assert!(m.validate().is_err());
+    }
+    #[test]
+    fn includes_upazila_and_postcode_as_unverified_candidates() {
+        let m = Thikana::from_bytes(include_bytes!("../../../models/Thikana-Base.int8")).unwrap();
+        let p = m.predict("Savar Dhaka 1340").unwrap();
+        assert!(p.locations.iter().any(|place| place.name == "Savar"
+            && place.kind == "upazila"
+            && place.district_id == "BD-13"));
+        assert!(p
+            .postcode_candidates
+            .iter()
+            .any(|code| code.code == "1340" && code.district_ids.contains(&"BD-13".to_string())));
+        let disputed = m.predict("Bakshigonj 2140").unwrap();
+        assert!(disputed
+            .postcode_candidates
+            .iter()
+            .any(|code| code.code == "2140" && code.disputed));
+        let ambiguous = m.predict("Mirpur").unwrap();
+        assert!(ambiguous.locations.iter().any(|place| place.ambiguous));
+        let long = format!("{} dhaka", "unrecognizable ".repeat(13));
+        let p = m.predict(&long).unwrap();
+        assert!(p.evidence_truncated);
+        assert_ne!(p.status, "matched");
     }
     #[test]
     fn empty_and_bounds() {

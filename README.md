@@ -6,6 +6,10 @@
 
 A small, multilingual district classifier written in Rust — built for English, বাংলা, romanized Bengali, mixed-language addresses, and common spelling mistakes. Run it locally, behind an HTTP API, or in WebAssembly.
 
+**Written in Rust · 1 million short addresses in 9.52 seconds · 2.61 ms model + index initialization**
+
+<sub>Measured once on a MacBook Air M4 using the experimental Base-v3 model, single-threaded native inference, and four repeated short inputs. Initialization is model loading, not a full application boot. Accuracy is not production-validated.</sub>
+
 [Quick start](#quick-start) · [Models](#models) · [Benchmarks](#benchmarks) · [WebAssembly](#webassembly-and-cloudflare-workers) · [Contributing](#contributing)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -38,7 +42,7 @@ git clone https://github.com/ronoksheikh/Thikana.git
 cd Thikana
 cargo build --release --locked --bin thikana
 
-# Uses Thikana-Base by default
+# Uses the experimental Thikana-Base-v3 by default
 ./target/release/thikana predict 'boalia rajshai' --top-k 3
 
 # Try a smaller model
@@ -64,9 +68,9 @@ Example response (confidence varies by model):
   "district": "Rajshahi",
   "district_bn": "রাজশাহী",
   "district_id": "BD-54",
-  "confidence": 0.9999918,
+  "confidence": 1.0,
   "status": "matched",
-  "model_version": "0.1.0-base"
+  "model_version": "0.2.0-experimental"
 }
 ```
 
@@ -85,6 +89,12 @@ All models were trained from random initialization on generated examples derived
 These names describe size, not a production quality guarantee. Each model has accuracy limitations and the current INT8 artifacts have not passed the original production release criteria. See [measurements and evaluation](docs/results.md).
 
 ## Benchmarks
+
+**Current guarded Base-v3:** 1,000,000 short addresses in **9.515 seconds**, 105,096 addresses/s, warm P95 **17.625 µs**, and model plus evidence-index initialization **2.605 ms** on a MacBook Air M4. This is one local native microbenchmark run, with four repeated inputs; it excludes HTTP and does not measure real-world accuracy.
+
+```bash
+./target/release/thikana benchmark --model models/Thikana-Base-v3.int8 --iterations 1000000
+```
 
 Measured on the **MacBook Air with Apple M4 and 16 GB RAM**, using a release build and single-threaded native inference. These historical v0.1.0 measurements were taken before the geographic evidence guard was added. Each throughput measurement processed **1,000,000 addresses** in a warm loop, cycling over four short English/Bengali/mixed/unknown examples. Model loading and the separate per-request latency loop are excluded from the one-million-address time. P95 was measured in that separate loop.
 
@@ -185,7 +195,7 @@ cargo run --release --locked --bin thikana -- evaluate \
 cargo test --locked --workspace
 ```
 
-Training uses streaming JSONL, FP32 embeddings, a mean-pooled character n-gram network, softmax cross-entropy, and sparse embedding updates. Current limitations include no automatic best-checkpoint selection, no production calibration, no real-customer importer, no geographic import command, incomplete augmentation and split isolation, and no validated real-world accuracy. The older Tiny model was trained with an earlier generator revision and is not exactly reproducible from the current generator. The upstream dataset is attributed and licensed in [`data/source/`](data/source/).
+Training uses streaming JSONL, FP32 embeddings, a mean-pooled character n-gram network, softmax cross-entropy, and sparse embedding updates. The current trainer uses parallel synchronous mini-batches; historical models used example-by-example SGD. Current limitations include no production calibration, no real-customer importer, no geographic import command, incomplete augmentation and split isolation, and no validated real-world accuracy. The older Tiny model was trained with an earlier generator revision and is not exactly reproducible from the current generator. The upstream dataset is attributed and licensed in [`data/source/`](data/source/).
 
 ## Contributing
 
@@ -224,3 +234,42 @@ cargo run --release --locked --bin thikana -- serve --model models/Thikana-Base-
 The new model and guard are experimental. On the 100-case development demo, they made no wrong accepted district assignments but rejected 19 of 80 known cases. A separate postal compilation is now part of the evidence index, so its test results are **not independent accuracy measurements**. Real-world accuracy and coverage are still unknown. See the [V3 report](docs/results.md#expanded-data-and-guarded-v3-experiment).
 
 The model's top-k `candidates`, `model_confidence`, and `unknown_probability` are raw neural outputs and can disagree with the geographic guard. The `districts` array reports detected text mentions, not verified delivery locations. In particular, a `multiple` response never selects the first district as the delivery district.
+
+### Upazila, thana, and postcode evidence
+
+Responses can include two optional arrays:
+
+- `locations` contains exact source-name matches for upazilas and metropolitan thanas, including the English and Bengali names, source location ID, parent district ID, associated source postcode, and an `ambiguous` flag.
+- `postcode_candidates` contains recognized four-digit strings, their possible district IDs, and a `disputed` flag.
+
+These are **candidates, not verified address components**. A four-digit house number can look like a postcode; an associated postcode is a value in the source record, not necessarily the customer's postcode. A source name may refer to several places, and data can be stale or conflicting. Fields may be present even when the overall result is `unknown` or `multiple`; do not use them to silently override those statuses. Evidence collection is bounded; `evidence_truncated` indicates that potential details or approximate matches were skipped, and exceeding the approximate-match limit prevents a single accepted decision. Approximate district matches are not presented as exact upazila/thana matches. The detailed records are built from the attributed source snapshot with `build_lexicon`.
+
+### Evaluate verified deliveries privately
+
+If you have a manually verified customer-delivery CSV, use a local file outside version control. The label must be the verified delivery district's stable ID (`BD-01` through `BD-64`), not an old prediction. This command streams the input and prints aggregate counts only; it does not create a copy of the addresses:
+
+```bash
+cargo run --release --locked --bin thikana -- evaluate-verified \
+  --input /path/to/private/verified.csv \
+  --model models/Thikana-Base-v3.int8 \
+  --address-column address --district-column verified_district_id
+```
+
+The report includes accepted-prediction precision, coverage, wrong assignments, rejected examples, and per-district counts. It does not measure Unknown recall because all rows must have a verified delivery district; evaluate verified Unknown cases separately. Protect the input file and terminal output according to your own data policy. This command does not anonymize or store the input.
+
+### Parallel training
+
+The current trainer supports synchronous mini-batches and uses all available logical CPUs by default. Workers compute gradients from immutable weights; updates are aggregated in input order and applied without concurrent writes. It streams the training JSONL, uses sparse embedding updates, and can select a best checkpoint with an optional validation file and early stopping. `--threads`, `--batch-size`, `--learning-rate`, `--validation`, and `--patience` control the run. A manually verified, independent validation set is needed before production decisions; synthetic and source-overlapping validation cannot demonstrate real-world quality.
+
+```bash
+cargo run --release --locked --bin thikana -- train \
+  --input data/geo-train.jsonl --output models/experiment.f32 \
+  --epochs 20 --dimensions 48 --batch-size 256 --threads 10 \
+  --learning-rate 2 --seed 4242 --validation data/validation-v4.jsonl --patience 4
+```
+
+`data/validation-v4.jsonl` is not distributed: construct a suitable validation set yourself. The development run described in the report assembled one from existing synthetic evaluation files. The trainer now uses mini-batches rather than the earlier example-by-example SGD, so the commands above do not reproduce the historical V3 weights.
+
+### V4 research candidate
+
+The repository also contains `models/Thikana-Base-v4.int8` and its FP32 checkpoint, trained with ten workers and validation-based checkpoint selection. It improved postcode-only coverage on a source-overlapping development set, but had lower accepted precision on another development set than V3. **It is not promoted as a safer model or production release.** See the [ten-worker experiment](docs/results.md#ten-worker-mini-batch-experiment-and-geographic-details).

@@ -1,3 +1,5 @@
+mod training;
+mod verified;
 use axum::{
     extract::{DefaultBodyLimit, State},
     http::{HeaderMap, StatusCode},
@@ -37,7 +39,7 @@ enum Command {
     Train {
         #[arg(long, default_value = "data/train.jsonl")]
         input: PathBuf,
-        #[arg(long, default_value = "models/Thikana-Base.f32")]
+        #[arg(long, default_value = "models/local.f32")]
         output: PathBuf,
         #[arg(long, default_value_t = 20)]
         epochs: usize,
@@ -51,34 +53,56 @@ enum Command {
         dimensions: usize,
         #[arg(long, default_value = "0.1.0-experimental")]
         model_version: String,
+        /// Number of examples in a synchronous minibatch.
+        #[arg(long, default_value_t = 256)]
+        batch_size: usize,
+        /// Worker threads; 0 selects all available logical CPUs.
+        #[arg(long, default_value_t = 0)]
+        threads: usize,
+        /// Optional validation JSONL. Best utility checkpoint is saved.
+        #[arg(long)]
+        validation: Option<PathBuf>,
+        #[arg(long, default_value_t = 3)]
+        patience: usize,
     },
     Quantize {
-        #[arg(long, default_value = "models/Thikana-Base.f32")]
+        #[arg(long, default_value = "models/local.f32")]
         input: PathBuf,
-        #[arg(long, default_value = "models/Thikana-Base.int8")]
+        #[arg(long, default_value = "models/local.int8")]
         output: PathBuf,
     },
     Predict {
         address: String,
-        #[arg(long, default_value = "models/Thikana-Base.int8")]
+        #[arg(long, default_value = "models/Thikana-Base-v3.int8")]
         model: PathBuf,
         #[arg(long, default_value_t = 0)]
         top_k: usize,
     },
     Evaluate {
-        #[arg(long, default_value = "models/Thikana-Base.int8")]
+        #[arg(long, default_value = "models/Thikana-Base-v3.int8")]
         model: PathBuf,
         #[arg(long)]
         input: PathBuf,
     },
+    /// Evaluate verified delivery districts in a local CSV without writing addresses.
+    EvaluateVerified {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long, default_value = "models/Thikana-Base-v3.int8")]
+        model: PathBuf,
+        #[arg(long, default_value = "address")]
+        address_column: String,
+        #[arg(long, default_value = "verified_district_id")]
+        district_column: String,
+    },
     Benchmark {
-        #[arg(long, default_value = "models/Thikana-Base.int8")]
+        #[arg(long, default_value = "models/Thikana-Base-v3.int8")]
         model: PathBuf,
         #[arg(long, default_value_t = 10000)]
         iterations: usize,
     },
     Serve {
-        #[arg(long, default_value = "models/Thikana-Base.int8")]
+        #[arg(long, default_value = "models/Thikana-Base-v3.int8")]
         model: PathBuf,
         #[arg(long, default_value_t = 8080)]
         port: u16,
@@ -202,11 +226,21 @@ fn train(
     buckets: usize,
     dim: usize,
     model_version: String,
+    batch_size: usize,
+    threads: usize,
+    validation: Option<PathBuf>,
+    patience: usize,
 ) -> Result<()> {
     let mut cfg = config(buckets, dim);
     cfg.model_version = model_version;
     cfg.validate()?;
-    if !lr.is_finite() || lr <= 0.0 || epochs == 0 {
+    if !lr.is_finite()
+        || lr <= 0.0
+        || epochs == 0
+        || batch_size == 0
+        || batch_size > 4096
+        || patience == 0
+    {
         return Err("invalid training settings".into());
     }
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
@@ -222,41 +256,43 @@ fn train(
             .collect(),
         bias: vec![0.0; CLASSES],
     };
-    let mut s = Scratch::default();
-    let mut grad = vec![0.0; dim];
+    let count_threads = if threads == 0 {
+        std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(1)
+    } else {
+        threads
+    };
+    if count_threads > 128 {
+        return Err("threads must be at most 128".into());
+    }
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(count_threads)
+        .build()?;
+    eprintln!("training with {count_threads} workers, batch size {batch_size}");
+    let mut best_score = f64::NEG_INFINITY;
+    let mut stale = 0usize;
     for epoch in 0..epochs {
         let now = Instant::now();
         let mut loss = 0.0;
         let mut count = 0usize;
         let rate = lr / (1.0 + epoch as f32 * 0.05);
-        for line in BufReader::new(File::open(&input)?).lines() {
-            let e: Example = serde_json::from_str(&line?)?;
-            if e.label >= CLASSES {
-                return Err("invalid label".into());
-            }
-            m.probabilities(&e.address, &mut s)?;
-            loss -= s.probabilities[e.label].max(1e-30).ln();
-            s.probabilities[e.label] -= 1.0;
-            grad.fill(0.0);
-            for c in 0..CLASSES {
-                for j in 0..dim {
-                    grad[j] += s.probabilities[c] * m.weights[c * dim + j];
-                    m.weights[c * dim + j] -= rate * s.probabilities[c] * s.pooled[j];
-                }
-                m.bias[c] -= rate * s.probabilities[c];
-            }
-            if !s.features.is_empty() {
-                let Embeddings::F32(v) = &mut m.embeddings else {
-                    unreachable!()
-                };
-                let factor = rate / s.features.len() as f32;
-                for &row in &s.features {
-                    for j in 0..dim {
-                        v[row * dim + j] -= factor * grad[j];
-                    }
+        let mut lines = BufReader::new(File::open(&input)?).lines();
+        loop {
+            let mut batch = Vec::with_capacity(batch_size);
+            for _ in 0..batch_size {
+                match lines.next() {
+                    Some(line) => batch.push(line?),
+                    None => break,
                 }
             }
-            count += 1;
+            if batch.is_empty() {
+                break;
+            }
+            loss += pool
+                .install(|| training::step(&mut m, &batch, rate))
+                .map_err(|e| format!("training batch: {e}"))?;
+            count += batch.len();
         }
         if count == 0 {
             return Err("empty training data".into());
@@ -264,12 +300,63 @@ fn train(
         eprintln!(
             "epoch {} loss {:.4}, {:.0} examples/s",
             epoch + 1,
-            loss / count as f32,
+            loss / count as f64,
             count as f64 / now.elapsed().as_secs_f64()
         );
-        std::fs::write(&output, m.to_bytes()?)?;
+        if let Some(path) = &validation {
+            let (score, accepted, correct, wrong, total) = validation_score(&m, path)?;
+            eprintln!("validation utility {score:.4}, accepted {accepted}/{total}, correct {correct}, wrong assignments {wrong}");
+            if score > best_score {
+                best_score = score;
+                stale = 0;
+                std::fs::write(&output, m.to_bytes()?)?;
+            } else {
+                stale += 1;
+                if stale >= patience {
+                    eprintln!("early stopping; best checkpoint retained");
+                    break;
+                }
+            }
+        } else {
+            std::fs::write(&output, m.to_bytes()?)?;
+        }
     }
     Ok(())
+}
+fn validation_score(model: &Thikana, path: &PathBuf) -> Result<(f64, usize, usize, usize, usize)> {
+    let mut scratch = Scratch::default();
+    let (mut accepted, mut correct, mut wrong, mut total, mut unknown_correct) =
+        (0usize, 0usize, 0usize, 0usize, 0usize);
+    for line in BufReader::new(File::open(path)?).lines() {
+        let e: Example = serde_json::from_str(&line?)?;
+        if e.label >= CLASSES {
+            return Err("invalid validation label".into());
+        }
+        let p = model.predict_with_scratch(&e.address, &mut scratch)?;
+        total += 1;
+        if p.status == "matched" {
+            accepted += 1;
+            if e.label < 64 && p.district_id.as_deref() == Some(&model.config.districts[e.label].id)
+            {
+                correct += 1
+            } else {
+                wrong += 1
+            }
+        } else if e.label == 64 {
+            unknown_correct += 1
+        }
+    }
+    if total == 0 {
+        return Err("empty validation data".into());
+    }
+    // Penalize incorrect assignments more heavily than abstentions.
+    Ok((
+        (correct as f64 + unknown_correct as f64 - 5.0 * wrong as f64) / total as f64,
+        accepted,
+        correct,
+        wrong,
+        total,
+    ))
 }
 fn load(p: PathBuf) -> Result<Thikana> {
     Ok(Thikana::from_bytes(&std::fs::read(p)?)?)
@@ -347,6 +434,10 @@ async fn main() -> Result<()> {
             buckets,
             dimensions,
             model_version,
+            batch_size,
+            threads,
+            validation,
+            patience,
         } => train(
             input,
             output,
@@ -356,6 +447,10 @@ async fn main() -> Result<()> {
             buckets,
             dimensions,
             model_version,
+            batch_size,
+            threads,
+            validation,
+            patience,
         )?,
         Command::Quantize { input, output } => {
             std::fs::write(output, load(input)?.quantize()?.to_bytes()?)?
@@ -401,6 +496,21 @@ async fn main() -> Result<()> {
                 }
             }
             println!("examples={n} accepted={accepted} correct_accepted={correct} coverage={:.4} accepted_precision={:.4} unknown_precision={:.4} unknown_recall={:.4}",accepted as f64/n.max(1) as f64,correct as f64/accepted.max(1) as f64,unknown_tp as f64/unknown_pred.max(1) as f64,unknown_tp as f64/unknown_total.max(1) as f64);
+        }
+        Command::EvaluateVerified {
+            input,
+            model,
+            address_column,
+            district_column,
+        } => {
+            let model = load(model)?;
+            let report = verified::evaluate(
+                &model,
+                File::open(input)?,
+                &address_column,
+                &district_column,
+            )?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
         }
         Command::Benchmark { model, iterations } => {
             if iterations == 0 {

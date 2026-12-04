@@ -5,3 +5,4 @@
 /examples/cloudflare/pkg/
 /examples/cloudflare/model.bin
 /examples/cloudflare/.wrangler/
+/models/local.*

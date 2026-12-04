@@ -7,11 +7,22 @@ use std::{
 
 const LEXICON: &str = include_str!("../../../data/location-lexicon.tsv");
 const FOREIGN: &str = include_str!("../../../data/foreign-countries.tsv");
+const DETAILS: &str = include_str!("../../../data/location-details.tsv");
+#[derive(Debug)]
+pub(crate) struct Place {
+    pub kind: &'static str,
+    pub id: &'static str,
+    pub district_id: &'static str,
+    pub name: &'static str,
+    pub name_bn: &'static str,
+    pub postal: &'static str,
+}
 struct Index {
     names: HashMap<&'static str, (u64, u64, bool)>,
     deletes: HashMap<String, u64>,
     districts: Vec<(Vec<char>, u64)>,
     foreign: HashSet<&'static str>,
+    details: HashMap<&'static str, Vec<Place>>,
 }
 static INDEX: OnceLock<Index> = OnceLock::new();
 pub(crate) fn warm() {
@@ -51,11 +62,42 @@ fn index() -> &'static Index {
                 }
             }
         }
+        let mut details: HashMap<&'static str, Vec<Place>> = HashMap::new();
+        for line in DETAILS.lines() {
+            let mut f = line.split('\t');
+            if let (
+                Some(key),
+                Some(kind),
+                Some(id),
+                Some(district_id),
+                Some(name),
+                Some(name_bn),
+                Some(postal),
+            ) = (
+                f.next(),
+                f.next(),
+                f.next(),
+                f.next(),
+                f.next(),
+                f.next(),
+                f.next(),
+            ) {
+                details.entry(key).or_default().push(Place {
+                    kind,
+                    id,
+                    district_id,
+                    name,
+                    name_bn,
+                    postal: if postal == "-" { "" } else { postal },
+                });
+            }
+        }
         Index {
             names,
             deletes,
             districts: district_names,
             foreign: FOREIGN.lines().filter(|s| !s.is_empty()).collect(),
+            details,
         }
     })
 }
@@ -65,12 +107,29 @@ pub(crate) struct Mention<'a> {
     pub text: &'a str,
     pub approximate: bool,
 }
+#[derive(Debug)]
+pub(crate) struct PlaceMatch<'a> {
+    pub place: &'static Place,
+    pub text: &'a str,
+    pub ambiguous: bool,
+    pub postcode_disputed: bool,
+}
+#[derive(Debug)]
+pub(crate) struct PostalMatch<'a> {
+    pub code: &'a str,
+    pub owners: u64,
+    pub disputed: bool,
+}
 #[derive(Debug, Default)]
 pub(crate) struct Evidence<'a> {
     pub mask: Option<u64>,
     pub mentions: Vec<Mention<'a>>,
     pub disputed: bool,
     pub foreign: bool,
+    pub places: Vec<PlaceMatch<'a>>,
+    pub postcodes: Vec<PostalMatch<'a>>,
+    pub fuzzy_truncated: bool,
+    pub details_truncated: bool,
 }
 /// The input is the shared core's NFC-normalized, whitespace-collapsed text.
 pub(crate) fn analyze(normalized: &str) -> Evidence<'_> {
@@ -103,11 +162,13 @@ pub(crate) fn analyze(normalized: &str) -> Evidence<'_> {
                 break;
             }
         }
-        if matched.is_none()
-            && fuzzy_attempts < 12
+        let fuzzy_eligible = matched.is_none()
             && (4..=32).contains(&words[i].chars().count())
-            && !words[i].chars().any(|c| c.is_ascii_digit())
-        {
+            && !words[i].chars().any(|c| c.is_ascii_digit());
+        if fuzzy_eligible && fuzzy_attempts >= 12 {
+            found.fuzzy_truncated = true;
+        }
+        if fuzzy_eligible && fuzzy_attempts < 12 {
             fuzzy_attempts += 1;
             let word = words[i];
             let mut mask = *index.deletes.get(word).unwrap_or(&0);
@@ -166,6 +227,40 @@ pub(crate) fn analyze(normalized: &str) -> Evidence<'_> {
         }
         if let Some((end, text, owners, districts, approximate, disputed)) = matched {
             found.disputed |= disputed;
+            if !approximate {
+                if let Some(places) = index.details.get(text) {
+                    for place in places {
+                        if !found.places.iter().any(|p| p.place.id == place.id) {
+                            if found.places.len() >= 12 {
+                                found.details_truncated = true;
+                                continue;
+                            }
+                            let postcode_disputed =
+                                index.names.get(place.postal).is_some_and(|x| x.2);
+                            found.places.push(PlaceMatch {
+                                place,
+                                text,
+                                ambiguous: places.len() > 1 || owners.count_ones() > 1,
+                                postcode_disputed,
+                            });
+                        }
+                    }
+                }
+                if text.len() == 4
+                    && text.bytes().all(|b| b.is_ascii_digit())
+                    && !found.postcodes.iter().any(|p| p.code == text)
+                {
+                    if found.postcodes.len() >= 12 {
+                        found.details_truncated = true;
+                    } else {
+                        found.postcodes.push(PostalMatch {
+                            code: text,
+                            owners,
+                            disputed,
+                        });
+                    }
+                }
+            }
             found.mask = Some(found.mask.map_or(owners, |previous| previous & owners));
             if districts.count_ones() == 1 && !found.mentions.iter().any(|m| m.mask == districts) {
                 found.mentions.push(Mention {
