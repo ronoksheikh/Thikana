@@ -19,8 +19,8 @@ pub(crate) struct Place {
 }
 struct Index {
     names: HashMap<&'static str, (u64, u64, bool)>,
-    deletes: HashMap<String, u64>,
-    districts: Vec<(Vec<char>, u64)>,
+    deletes: HashMap<String, (u64, u64)>,
+    districts: Vec<(Vec<char>, u64, u64)>,
     foreign: HashSet<&'static str>,
     details: HashMap<&'static str, Vec<Place>>,
 }
@@ -31,7 +31,7 @@ pub(crate) fn warm() {
 fn index() -> &'static Index {
     INDEX.get_or_init(|| {
         let mut names = HashMap::new();
-        let mut deletes: HashMap<String, u64> = HashMap::new();
+        let mut deletes: HashMap<String, (u64, u64)> = HashMap::new();
         let mut district_names = Vec::new();
         for line in LEXICON.lines() {
             let mut fields = line.split('\t');
@@ -53,12 +53,14 @@ fn index() -> &'static Index {
                 && name.chars().count() >= 4
                 && !name.chars().any(|c| c.is_ascii_digit())
             {
-                district_names.push((name.chars().collect(), districts));
+                district_names.push((name.chars().collect(), districts, owners));
                 for (i, c) in name.char_indices() {
                     let mut deletion = String::with_capacity(name.len());
                     deletion.push_str(&name[..i]);
                     deletion.push_str(&name[i + c.len_utf8()..]);
-                    *deletes.entry(deletion).or_default() |= districts;
+                    let entry = deletes.entry(deletion).or_default();
+                    entry.0 |= districts;
+                    entry.1 |= owners;
                 }
             }
         }
@@ -106,6 +108,7 @@ pub(crate) struct Mention<'a> {
     pub mask: u64,
     pub text: &'a str,
     pub approximate: bool,
+    pub ambiguous: bool,
 }
 #[derive(Debug)]
 pub(crate) struct PlaceMatch<'a> {
@@ -171,27 +174,30 @@ pub(crate) fn analyze(normalized: &str) -> Evidence<'_> {
         if fuzzy_eligible && fuzzy_attempts < 12 {
             fuzzy_attempts += 1;
             let word = words[i];
-            let mut mask = *index.deletes.get(word).unwrap_or(&0);
+            let (mut mask, mut owners) = index.deletes.get(word).copied().unwrap_or((0, 0));
             // A shared deletion handles a one-character substitution. Ambiguous
             // results are discarded rather than forced into one district.
             for (at, c) in word.char_indices() {
                 let mut key = String::with_capacity(word.len());
                 key.push_str(&word[..at]);
                 key.push_str(&word[at + c.len_utf8()..]);
-                mask |= *index.deletes.get(&key).unwrap_or(&0);
-                if let Some((_, district, _)) = index.names.get(key.as_str()) {
-                    mask |= *district;
+                if let Some(&(district, source_owners)) = index.deletes.get(&key) {
+                    mask |= district;
+                    owners |= source_owners;
+                }
+                if let Some(&(source_owners, district, _)) = index.names.get(key.as_str()) {
+                    if district != 0 {
+                        mask |= district;
+                        owners |= source_owners;
+                    }
                 }
             }
             if mask.count_ones() != 1 && word.chars().count() >= 6 {
                 let chars: Vec<char> = word.chars().collect();
                 let mut best = 3usize;
                 let mut best_mask = 0u64;
-                for (other, &district) in index
-                    .districts
-                    .iter()
-                    .map(|(name, district)| (name, district))
-                {
+                let mut best_owners = 0u64;
+                for (other, district, source_owners) in &index.districts {
                     if other.len() > 32 || chars.len().abs_diff(other.len()) > 2 {
                         continue;
                     }
@@ -212,17 +218,20 @@ pub(crate) fn analyze(normalized: &str) -> Evidence<'_> {
                     let distance = prev[other.len()] as usize;
                     if distance < best {
                         best = distance;
-                        best_mask = district;
+                        best_mask = *district;
+                        best_owners = *source_owners;
                     } else if distance == best {
-                        best_mask |= district;
+                        best_mask |= *district;
+                        best_owners |= *source_owners;
                     }
                 }
                 if best <= 2 {
                     mask = best_mask;
+                    owners = best_owners;
                 }
             }
             if mask.count_ones() == 1 {
-                matched = Some((i, word, mask, mask, true, false));
+                matched = Some((i, word, owners, mask, true, false));
             }
         }
         if let Some((end, text, owners, districts, approximate, disputed)) = matched {
@@ -267,6 +276,7 @@ pub(crate) fn analyze(normalized: &str) -> Evidence<'_> {
                     mask: districts,
                     text,
                     approximate,
+                    ambiguous: owners.count_ones() > 1,
                 });
             }
             i = end + 1;

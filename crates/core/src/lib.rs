@@ -109,6 +109,7 @@ pub struct DistrictMention {
     pub district_id: String,
     pub matched_text: String,
     pub match_type: &'static str,
+    pub ambiguous: bool,
 }
 /// A source record whose name occurs in the address; this is a candidate.
 #[derive(Debug, Clone, Serialize)]
@@ -382,6 +383,7 @@ impl Thikana {
                         } else {
                             "exact"
                         },
+                        ambiguous: mention.ambiguous,
                     })
             })
             .collect();
@@ -691,6 +693,23 @@ mod model_tests {
         let p = m.predict(&long).unwrap();
         assert!(p.evidence_truncated);
         assert_ne!(p.status, "matched");
+    }
+    #[test]
+    fn misspelled_shared_names_remain_ambiguous() {
+        let m =
+            Thikana::from_bytes(include_bytes!("../../../models/Thikana-Base-v3.int8")).unwrap();
+        for address in ["Bairsal", "Kishooreganj", "Gaibadha"] {
+            let prediction = m.predict(address).unwrap();
+            assert_eq!(prediction.status, "unknown", "{address}");
+            assert_eq!(
+                prediction.reason, "ambiguous_geographic_evidence",
+                "{address}"
+            );
+            assert!(
+                !prediction.districts.is_empty()
+                    && prediction.districts.iter().all(|mention| mention.ambiguous)
+            );
+        }
     }
     #[test]
     fn empty_and_bounds() {

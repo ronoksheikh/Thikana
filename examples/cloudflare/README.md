@@ -1,6 +1,6 @@
 # Cloudflare Worker example
 
-This example is experimental and is not a production deployment recommendation; the included model has substantial accuracy limitations. It loads a compiled WebAssembly module and model once per isolate and handles `POST /v1/detect`. No addresses are logged. Authentication and rate limiting are not implemented.
+The included model has accuracy limitations. It loads a compiled WebAssembly module and model once per isolate and handles `POST /v1/detect`. No addresses are logged. Authentication and rate limiting are not implemented.
 
 From the repository root, with a Rust WASM target and the matching wasm-bindgen CLI installed:
 

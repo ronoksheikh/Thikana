@@ -64,6 +64,9 @@ enum Command {
         validation: Option<PathBuf>,
         #[arg(long, default_value_t = 3)]
         patience: usize,
+        /// Resume from an FP32 model checkpoint.
+        #[arg(long)]
+        resume: Option<PathBuf>,
     },
     Quantize {
         #[arg(long, default_value = "models/local.f32")]
@@ -230,6 +233,7 @@ fn train(
     threads: usize,
     validation: Option<PathBuf>,
     patience: usize,
+    resume: Option<PathBuf>,
 ) -> Result<()> {
     let mut cfg = config(buckets, dim);
     cfg.model_version = model_version;
@@ -244,17 +248,29 @@ fn train(
         return Err("invalid training settings".into());
     }
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
-    let mut m = Thikana {
-        config: cfg,
-        embeddings: Embeddings::F32(
-            (0..buckets * dim)
-                .map(|_| rng.gen_range(-0.05..0.05))
+    let mut m = if let Some(path) = resume {
+        let mut checkpoint = load(path)?;
+        if !matches!(checkpoint.embeddings, Embeddings::F32(_)) {
+            return Err("resume requires an FP32 checkpoint".into());
+        }
+        if checkpoint.config.buckets != buckets || checkpoint.config.dimensions != dim {
+            return Err("checkpoint architecture does not match --buckets and --dimensions".into());
+        }
+        checkpoint.config.model_version = cfg.model_version.clone();
+        checkpoint
+    } else {
+        Thikana {
+            config: cfg,
+            embeddings: Embeddings::F32(
+                (0..buckets * dim)
+                    .map(|_| rng.gen_range(-0.05..0.05))
+                    .collect(),
+            ),
+            weights: (0..CLASSES * dim)
+                .map(|_| rng.gen_range(-1.0..1.0) * (6.0 / (dim + CLASSES) as f32).sqrt())
                 .collect(),
-        ),
-        weights: (0..CLASSES * dim)
-            .map(|_| rng.gen_range(-1.0..1.0) * (6.0 / (dim + CLASSES) as f32).sqrt())
-            .collect(),
-        bias: vec![0.0; CLASSES],
+            bias: vec![0.0; CLASSES],
+        }
     };
     let count_threads = if threads == 0 {
         std::thread::available_parallelism()
@@ -272,6 +288,12 @@ fn train(
     eprintln!("training with {count_threads} workers, batch size {batch_size}");
     let mut best_score = f64::NEG_INFINITY;
     let mut stale = 0usize;
+    if let Some(path) = &validation {
+        let (score, accepted, correct, wrong, total) = validation_score(&m, path)?;
+        eprintln!("initial validation utility {score:.4}, accepted {accepted}/{total}, correct {correct}, wrong assignments {wrong}");
+        best_score = score;
+        std::fs::write(&output, m.to_bytes()?)?;
+    }
     for epoch in 0..epochs {
         let now = Instant::now();
         let mut loss = 0.0;
@@ -438,6 +460,7 @@ async fn main() -> Result<()> {
             threads,
             validation,
             patience,
+            resume,
         } => train(
             input,
             output,
@@ -451,6 +474,7 @@ async fn main() -> Result<()> {
             threads,
             validation,
             patience,
+            resume,
         )?,
         Command::Quantize { input, output } => {
             std::fs::write(output, load(input)?.quantize()?.to_bytes()?)?
