@@ -298,6 +298,7 @@ fn train(
         let now = Instant::now();
         let mut loss = 0.0;
         let mut count = 0usize;
+        let mut next_report = 5_000_000usize;
         let rate = lr / (1.0 + epoch as f32 * 0.05);
         let mut lines = BufReader::new(File::open(&input)?).lines();
         loop {
@@ -315,6 +316,15 @@ fn train(
                 .install(|| training::step(&mut m, &batch, rate))
                 .map_err(|e| format!("training batch: {e}"))?;
             count += batch.len();
+            if count >= next_report {
+                eprintln!(
+                    "epoch {}: {} examples, {:.0} examples/s",
+                    epoch + 1,
+                    count,
+                    count as f64 / now.elapsed().as_secs_f64()
+                );
+                next_report = count.saturating_add(5_000_000);
+            }
         }
         if count == 0 {
             return Err("empty training data".into());

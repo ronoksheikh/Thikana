@@ -1,4 +1,5 @@
 //! Build reproducible training examples from the attributed geographic source snapshot.
+use clap::Parser;
 use rand::{seq::SliceRandom, Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 use serde::{Deserialize, Serialize};
@@ -97,7 +98,24 @@ fn random_word(r: &mut ChaCha8Rng) -> String {
         .map(|_| *syllables.choose(r).unwrap())
         .collect()
 }
+#[derive(Parser)]
+struct Args {
+    /// Number of synthetic training examples to generate.
+    #[arg(long, default_value_t = 3_000_000)]
+    samples: usize,
+    /// Training output; parent directories must already exist.
+    #[arg(long, default_value = "data/geo-train.jsonl")]
+    output: String,
+    /// Seed for deterministic example generation.
+    #[arg(long, default_value_t = 20261204)]
+    seed: u64,
+    /// Do not overwrite the separate development datasets.
+    #[arg(long)]
+    train_only: bool,
+}
 fn main() {
+    let args = Args::parse();
+
     let ds: Vec<(String, String, String)> =
         serde_json::from_str(include_str!("../../../../data/districts.json")).unwrap();
     let mut labels = HashMap::new();
@@ -235,10 +253,10 @@ fn main() {
         ambiguous.len()
     );
     assert!(train.iter().all(|x| !x.is_empty()));
-    let mut rng = ChaCha8Rng::seed_from_u64(20261204);
-    let mut out = BufWriter::new(File::create("data/geo-train.jsonl").unwrap());
+    let mut rng = ChaCha8Rng::seed_from_u64(args.seed);
+    let mut out = BufWriter::new(File::create(&args.output).unwrap());
     let mut i = 0usize;
-    while i < 3_000_000 {
+    while i < args.samples {
         let unknown = i % 10 < 2;
         let label = (i / 10 * 8 + (i % 10).saturating_sub(2)) % 64;
         let e = if unknown {
@@ -335,6 +353,9 @@ fn main() {
         i += 1;
     }
     out.flush().unwrap();
+    if args.train_only {
+        return;
+    }
     // These checks are intentionally locality-only, with no district name in the input.
     for (path, heldout) in [
         ("data/geo-seen.jsonl", false),

@@ -109,12 +109,13 @@ Inputs without enough geographic evidence return `status: "unknown"` and a `reas
 | [Base-v3](models/Thikana-Base-v3.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs |
 | [Base-v4](models/Thikana-Base-v4.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs, parallel batches |
 | [Base-v5](models/Thikana-Base-v5.int8) | 48 | 849 KiB | Base-v3 continued with parallel batches; best checkpoint at epoch 2 |
+| [Base-100m](models/Thikana-Base-100m.int8) | 48 | 849 KiB | Base-v3 continued with 100 million generated examples; candidate |
 | [Tiny](models/Thikana-Tiny.int8) | 32 | 589 KiB | 1 million generated examples, 10 epochs |
 | [Nano](models/Thikana-Nano.int8) | 16 | 329 KiB | 2 million generated examples, 10 epochs |
 
 Download the linked trained weights directly; training is not required to use them. The CLI uses `models/Thikana-Base-v3.int8` by default. Checksums are in [`models/SHA256SUMS`](models/SHA256SUMS). Each model started from randomly initialized weights. FP32 files are also available in [`models/`](models/), and the earlier model files can be downloaded from [Releases](https://github.com/ronoksheikh/Thikana/releases).
 
-The models are evaluated on generated data derived from public geographic sources. Some evaluation records overlap the evidence index, and no representative customer-address test set has been measured. Results include both **precision and coverage**; see [the evaluation report](docs/results.md) for the data, methods, and mistakes.
+Base-100m improved the known-name development score but had lower coverage on the postal sets, so Base-v3 remains the default. The models are evaluated on generated data derived from public geographic sources. Some evaluation records overlap the evidence index, and no representative customer-address test set has been measured. Results include both **precision and coverage**; see [the evaluation report](docs/results.md) for the data, methods, and mistakes.
 
 ## How it works
 
@@ -198,6 +199,16 @@ cargo run --release --locked --bin thikana -- train \
 cargo run --release --locked --bin thikana -- quantize \
   --input models/local.f32 --output models/local.int8
 ```
+
+For a larger deterministic training set, the geographic generator accepts a sample count, output path, and seed. `--train-only` preserves the existing evaluation files:
+
+```sh
+cargo run --release --locked --bin prepare -- \
+  --samples 100000000 --seed 20261206 \
+  --output data/geo-train-100m.jsonl --train-only
+```
+
+This writes approximately 5 GB of generated data. More generated examples reuse the same source geography; they are not a substitute for independently verified addresses.
 
 Training streams JSONL and uses synchronous mini-batches with sparse embedding updates. Add `--validation path/to/file.jsonl` and `--patience 4` to select a checkpoint, or `--resume path/to/model.f32` to continue training an FP32 checkpoint. Set `--dimensions` and `--buckets` to match the checkpoint; the learning-rate schedule restarts for the new run. Keep validation examples separate from training families and geographic sources when measuring generalization.
 

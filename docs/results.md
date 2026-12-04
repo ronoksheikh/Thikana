@@ -122,3 +122,20 @@ A one-million-call run after the shared-name spelling change measured Base-v3 at
 V5 SHA-256: FP32 `e33b5a8a696d6cfce479e4a4b3c9d74ed1a83b925a0bd4a776e8f164424dcb84`; INT8 `f23e5ba52665c21e321a79ffd457a6c4c9d08c4bfefcdbff5f479c6339f54a74`.
 
 A later single-threaded native run of the current guarded inference implementation on the MacBook Air M4 measured one million calls with four repeated short inputs: Base-v3 9.741 seconds (P95 17.583 µs), Base 9.339 seconds (P95 17.708 µs), Tiny 9.195 seconds (P95 17.375 µs), and Nano 9.025 seconds (P95 17.292 µs). Percentiles were collected in a separate loop. The throughput timings exclude model loading, HTTP and network; these local samples do not measure real-world accuracy or Cloudflare Worker performance.
+
+## Additional 100-million-example run
+
+The `Thikana-Base-100m` candidate resumes the Base-v3 FP32 checkpoint, then trains for one pass over 100,000,000 generated examples (seed 20261206) using the same public geographic sources, 10 threads, batch size 256 and learning rate 0.2. This is 100 million additional example presentations, following Base-v3's 60 million; examples are synthetic and may repeat. The dataset generator can reproduce the run using `prepare --samples 100000000 --seed 20261206 --output data/geo-train-100m.jsonl --train-only`. The final training loss was 0.0338 and measured throughput was 239,862 examples/s on the available MacBook Air M4.
+
+The same development validation file used for earlier checkpoint selection scored the FP32 starting checkpoint at utility 0.2251 (1,038 correct, 8 wrong, 1,046 accepted of 8,878) and the 100m checkpoint at 0.2267 (1,043 correct, 6 wrong, 1,049 accepted). These examples share sources and development families and do not estimate performance on verified customer addresses.
+
+| Development set | Base-v3 INT8: correct / accepted (coverage) | Base-100m INT8: correct / accepted (coverage) |
+| --- | ---: | ---: |
+| Known-name variants, 6,362 examples | 858 / 866 (13.61%) | 860 / 866 (13.61%) |
+| Locality-name set, 1,516 examples | 180 / 180 (11.87%) | 181 / 181 (11.94%) |
+| English postal set, 1,347 examples | 1,012 / 1,012 (75.13%) | 1,007 / 1,007 (74.76%) |
+| Bengali postal set, 1,347 examples | 1,096 / 1,096 (81.37%) | 1,082 / 1,082 (80.33%) |
+
+Neither model accepted a district on the 396 ambiguous-name or 1,000 synthetic Unknown examples. The geographic index contains postal labels, and locality and spelling families are not fully isolated. Raw neural top-1 accuracy on known-name variants increased from 93.46% to 95.19%, while on locality names it changed from 13.72% to 13.46%. These results justify keeping Base-100m as a candidate rather than replacing the default.
+
+INT8 versus FP32 produced two decision differences among 1,516 locality examples (181 versus 183 correct), and one among 1,347 English postal examples (1,007 versus 1,006 correct). There were no decision differences on the known-name, ambiguous-name, synthetic Unknown, or Bengali postal sets. Maximum observed probability differences on these sets reached 0.064785. These are development comparisons, not independent quantization or customer-accuracy guarantees.
