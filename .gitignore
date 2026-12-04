@@ -6,3 +6,6 @@
 /examples/cloudflare/model.bin
 /examples/cloudflare/.wrangler/
 /models/local.*
+/deploy/cloudflare/node_modules/
+/deploy/cloudflare/.wrangler/
+/deploy/cloudflare/dist/

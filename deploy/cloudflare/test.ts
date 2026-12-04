@@ -1,0 +1,13 @@
+const base = 'http://127.0.0.1:8799';
+const request = (path: string, body: unknown) => fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+const check = (condition: unknown, message: string) => { if (!condition) throw new Error(message); };
+const health = await fetch(base + '/health'); check(health.ok, 'health');
+const info = await (await fetch(base + '/v1/model/info')).json(); check(info.districts.length === 64, 'model info');
+const single = await (await request('/v1/detect', { address: 'Savar Dhaka 1340' })).json(); check(single.district === 'Dhaka' && single.locations.some((x: any) => x.name === 'Savar'), 'single');
+const batch = await (await request('/v1/detect/batch', { addresses: ['dhka rajshahi', 'house 15 road 2'] })).json(); check(batch.results[0].status === 'multiple' && batch.results[0].districts.length === 2 && batch.results[1].status === 'unknown', 'batch');
+check((await request('/v1/detect/batch', { addresses: Array(101).fill('Dhaka') })).status === 400, 'batch limit');
+check((await request('/v1/detect', { address: 'a'.repeat(4097) })).status === 400, 'address limit');
+check((await request('/v1/detect', { address: 'a'.repeat(9000) })).status === 413, 'body limit');
+check((await fetch(base + '/v1/detect', { method: 'POST', body: '{' })).status === 400, 'invalid JSON');
+check((await fetch(base + '/v1/detect', { method: 'OPTIONS' })).status === 204, 'CORS');
+console.log('Worker endpoint and input-limit checks passed');

@@ -1,14 +1,36 @@
+<div align="center">
+
 # Thikana
 
-**Bangladesh addresses, understood.**
+**ঠিকানা · Find the Bangladesh district in an address.**
 
-Thikana finds district and location clues in addresses written in English, বাংলা, or a mix of both. It runs locally, is written in Rust, and can be used through a library, a CLI, an HTTP API, or WebAssembly.
+A small multilingual address classifier written in Rust. Find district and location clues in English, বাংলা, romanized Bengali, and mixed-language addresses. Run it locally, through an HTTP API, or in WebAssembly.
 
-**Rust · 1 million short addresses in 9.64 seconds · 3.50 ms model and index initialization**
+**Written in Rust · 1 million short addresses in 9.64 seconds · 3.50 ms model + index initialization**
 
-<sub>One local run on a MacBook Air M4, using Base-v3, single-threaded inference, and four repeated short inputs. Initialization measures model loading, not a full application boot.</sub>
+<sub>One local run on a MacBook Air M4 with Base-v3, single-threaded inference, and four repeated short inputs. Initialization measures model loading, not application boot; HTTP and network time are excluded.</sub>
 
-## Try it
+[Quick start](#quick-start) · [Models](#models) · [Benchmarks](#benchmarks) · [Cloudflare](#deploy-to-cloudflare) · [WebAssembly](#webassembly) · [Contributing](#contributing)
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ronoksheikh/Thikana/tree/main/deploy/cloudflare)
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
+
+Created by [Ronok Sheikh](https://github.com/ronoksheikh). Contributions are welcome.
+
+</div>
+
+## Why Thikana?
+
+- **64 districts and Unknown:** English and Bengali names with stable district IDs.
+- **Multilingual:** Bengali, English, mixed text, and common spelling mistakes.
+- **Location clues:** upazila, thana, and postcode candidates, plus ordered district mentions.
+- **Small and portable:** trained INT8 models, Rust inference, WebAssembly, and no inference-time network or database.
+- **Useful interfaces:** CLI, Rust library, HTTP API, browser, and Cloudflare Workers.
+
+## Quick start
+
 
 ```sh
 git clone https://github.com/ronoksheikh/Thikana.git
@@ -67,17 +89,17 @@ Inputs without enough geographic evidence return `status: "unknown"` and a `reas
 
 | Model | Embedding dimensions | INT8 file | Training |
 | --- | ---: | ---: | --- |
-| Base-v3 | 48 | 849 KiB | 3 million generated examples, 20 epochs |
-| Base-v4 | 48 | 849 KiB | 3 million generated examples, 20 epochs, parallel batches |
-| Base-v5 | 48 | 849 KiB | Base-v3 continued with parallel batches; best checkpoint at epoch 2 |
-| Tiny | 32 | 589 KiB | 1 million generated examples, 10 epochs |
-| Nano | 16 | 329 KiB | 2 million generated examples, 10 epochs |
+| [Base-v3](models/Thikana-Base-v3.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs |
+| [Base-v4](models/Thikana-Base-v4.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs, parallel batches |
+| [Base-v5](models/Thikana-Base-v5.int8) | 48 | 849 KiB | Base-v3 continued with parallel batches; best checkpoint at epoch 2 |
+| [Tiny](models/Thikana-Tiny.int8) | 32 | 589 KiB | 1 million generated examples, 10 epochs |
+| [Nano](models/Thikana-Nano.int8) | 16 | 329 KiB | 2 million generated examples, 10 epochs |
 
-The CLI uses `models/Thikana-Base-v3.int8` by default. Each model started from randomly initialized weights. FP32 files are also available in [`models/`](models/), and the earlier model files can be downloaded from [Releases](https://github.com/ronoksheikh/Thikana/releases).
+Download the linked trained weights directly; training is not required to use them. The CLI uses `models/Thikana-Base-v3.int8` by default. Checksums are in [`models/SHA256SUMS`](models/SHA256SUMS). Each model started from randomly initialized weights. FP32 files are also available in [`models/`](models/), and the earlier model files can be downloaded from [Releases](https://github.com/ronoksheikh/Thikana/releases).
 
 The models are evaluated on generated data derived from public geographic sources. Some evaluation records overlap the evidence index, and no representative customer-address test set has been measured. Results include both **precision and coverage**; see [the evaluation report](docs/results.md) for the data, methods, and mistakes.
 
-## Speed
+## Benchmarks
 
 On the MacBook Air M4, Base-v3 processed one million short inputs in **9.640 seconds** in a warm native loop. The same run measured a warm P95 of **17.666 µs** and model plus index initialization of **3.497 ms**. The inputs repeat four short examples; HTTP, network, and application startup are outside the measurement.
 
@@ -124,6 +146,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 The core also provides `predict`, `predict_top_k`, `predict_batch`, and `model_info`. See the [model format](docs/model-format.md) for the binary layout.
 
+## Deploy to Cloudflare
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ronoksheikh/Thikana/tree/main/deploy/cloudflare)
+
+The button opens Cloudflare's deployment flow. Sign in, connect your Git account, and configure the Worker in your own account. The [Worker package](deploy/cloudflare/) includes compiled WebAssembly and Base-v3 weights, so it does not need a Rust build or model training.
+
+```sh
+curl https://YOUR-WORKER.workers.dev/v1/detect \
+  -H 'Content-Type: application/json' \
+  -d '{"address":"Savar Dhaka 1340"}'
+```
+
+Batch detection, health, model information, and optional API-key authentication are supported. See the [Worker instructions](deploy/cloudflare/README.md) for setup and limits.
+
 ## WebAssembly
 
 ```sh
@@ -136,7 +172,7 @@ cp models/Thikana-Base-v3.int8 examples/cloudflare/model.bin
 bun examples/browser/serve.ts
 ```
 
-Open `http://127.0.0.1:8788` for the browser demo. The page loads the WASM module and model once; predictions run locally. There is also a [Cloudflare Worker example](examples/cloudflare/README.md).
+Open `http://127.0.0.1:8788` for the browser demo. The page loads the WASM module and model once; predictions run locally. The deployable [Cloudflare Worker package](deploy/cloudflare/) includes prebuilt WASM and model weights.
 
 ## Training and evaluation
 

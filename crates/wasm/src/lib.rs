@@ -16,6 +16,20 @@ pub fn init_model(bytes: &[u8]) -> Result<(), JsValue> {
     Ok(())
 }
 
+/// Return the metadata of the model loaded in this isolate.
+#[wasm_bindgen(js_name = modelInfo)]
+pub fn model_info() -> Result<JsValue, JsValue> {
+    MODEL.with(|slot| {
+        let model = slot.borrow();
+        let model = model
+            .as_ref()
+            .ok_or_else(|| JsValue::from_str("Call initModel with model bytes first"))?;
+        let json = serde_json::to_string(model.model_info())
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+        js_sys::JSON::parse(&json)
+    })
+}
+
 /// Return the same prediction fields as the native library and HTTP API.
 #[wasm_bindgen(js_name = detectCity)]
 pub fn detect_city(address: &str) -> Result<JsValue, JsValue> {
