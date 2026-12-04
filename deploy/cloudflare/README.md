@@ -1,6 +1,6 @@
 # Thikana on Cloudflare Workers
 
-This directory is a self-contained Worker with compiled WebAssembly and the trained Thikana-Base-v3 INT8 model. The geographic index is included in the WASM module. You do not need Rust or model training to deploy it.
+This directory is a self-contained Worker with compiled WebAssembly and the trained Thikana-Base INT8 model. The geographic index is included in the WASM module. You do not need Rust or model training to deploy it.
 
 Use the Deploy to Cloudflare button in the [Thikana repository](https://github.com/ronoksheikh/Thikana). Cloudflare will ask you to sign in, connect a Git account, and configure a Worker in your account. After deployment, use the URL Cloudflare provides:
 

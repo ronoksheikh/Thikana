@@ -8,7 +8,7 @@ A small multilingual address classifier written in Rust. Find district and locat
 
 **Written in Rust · 1 million short addresses in 9.74 seconds · 8.07 ms model + index initialization**
 
-<sub>One local run on a MacBook Air M4 with Base-v3, single-threaded inference, and four repeated short inputs. Initialization measures model loading, not application boot; HTTP and network time are excluded.</sub>
+<sub>One local run on a MacBook Air M4 with Thikana-Base, single-threaded inference, and four repeated short inputs. Initialization measures model loading, not application boot; HTTP and network time are excluded.</sub>
 
 [Quick start](#quick-start) · [Models](#models) · [Benchmarks](#benchmarks) · [Cloudflare](#deploy-to-cloudflare) · [WebAssembly](#webassembly) · [Contributing](#contributing)
 
@@ -35,8 +35,7 @@ Measured on a **MacBook Air M4**, using the current INT8 models and single-threa
 
 | Model | Size | 1 million addresses | Addresses / second | Warm P95 |
 | --- | ---: | ---: | ---: | ---: |
-| [Thikana-Base-v3](models/Thikana-Base-v3.int8) | 849 KiB | **9.741 s** | 102,660 | 17.583 µs |
-| [Thikana-Base](models/Thikana-Base.int8) | 849 KiB | **9.339 s** | 107,082 | 17.708 µs |
+| [Thikana-Base](models/Thikana-Base-v3.int8) | 849 KiB | **9.741 s** | 102,660 | 17.583 µs |
 | [Thikana-Tiny](models/Thikana-Tiny.int8) | 589 KiB | **9.195 s** | 108,753 | 17.375 µs |
 | [Thikana-Nano](models/Thikana-Nano.int8) | 329 KiB | **9.025 s** | 110,800 | 17.292 µs |
 
@@ -103,19 +102,17 @@ Inputs without enough geographic evidence return `status: "unknown"` and a `reas
 
 ## Models
 
-| Model | Embedding dimensions | INT8 file | Training |
-| --- | ---: | ---: | --- |
-| [Base](models/Thikana-Base.int8) | 48 | 849 KiB | 2 million generated examples, 20 epochs |
-| [Base-v3](models/Thikana-Base-v3.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs |
-| [Base-v4](models/Thikana-Base-v4.int8) | 48 | 849 KiB | 3 million generated examples, 20 epochs, parallel batches |
-| [Base-v5](models/Thikana-Base-v5.int8) | 48 | 849 KiB | Base-v3 continued with parallel batches; best checkpoint at epoch 2 |
-| [Base-100m](models/Thikana-Base-100m.int8) | 48 | 849 KiB | Base-v3 continued with 100 million generated examples; candidate |
-| [Tiny](models/Thikana-Tiny.int8) | 32 | 589 KiB | 1 million generated examples, 10 epochs |
-| [Nano](models/Thikana-Nano.int8) | 16 | 329 KiB | 2 million generated examples, 10 epochs |
+All three models come with trained INT8 weights. **Start with Thikana-Base**; it is the default in the CLI, API, and Cloudflare Worker.
 
-Download the linked trained weights directly; training is not required to use them. The CLI uses `models/Thikana-Base-v3.int8` by default. Checksums are in [`models/SHA256SUMS`](models/SHA256SUMS). Each model started from randomly initialized weights. FP32 files are also available in [`models/`](models/), and the earlier model files can be downloaded from [Releases](https://github.com/ronoksheikh/Thikana/releases).
+| Model | Best for | Size | Download |
+| --- | --- | ---: | --- |
+| **Thikana-Base** | Recommended default | 849 KiB | [INT8](models/Thikana-Base-v3.int8) · [FP32](models/Thikana-Base-v3.f32) |
+| **Thikana-Tiny** | A smaller model | 589 KiB | [INT8](models/Thikana-Tiny.int8) · [FP32](models/Thikana-Tiny.f32) |
+| **Thikana-Nano** | The smallest model | 329 KiB | [INT8](models/Thikana-Nano.int8) · [FP32](models/Thikana-Nano.f32) |
 
-Base-100m improved the known-name development score but had lower coverage on the postal sets, so Base-v3 remains the default. The models are evaluated on generated data derived from public geographic sources. Some evaluation records overlap the evidence index, and no representative customer-address test set has been measured. Results include both **precision and coverage**; see [the evaluation report](docs/results.md) for the data, methods, and mistakes.
+Training is not required to use these files. Base uses the `Thikana-Base-v3` checkpoint; the filename is retained for compatibility. The CLI loads that INT8 file by default. Checksums are available in [`models/SHA256SUMS`](models/SHA256SUMS).
+
+The models were trained from random initialization on generated examples derived from public geographic sources. Some evaluation records overlap the evidence index, and no representative customer-address test set has been measured. The [evaluation report](docs/results.md) includes precision, coverage, and results from earlier experiments.
 
 ## How it works
 
@@ -160,7 +157,7 @@ The core also provides `predict`, `predict_top_k`, `predict_batch`, and `model_i
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ronoksheikh/Thikana/tree/main/deploy/cloudflare)
 
-The button opens Cloudflare's deployment flow. Sign in, connect your Git account, and configure the Worker in your own account. The [Worker package](deploy/cloudflare/) includes compiled WebAssembly and Base-v3 weights, so it does not need a Rust build or model training.
+The button opens Cloudflare's deployment flow. Sign in, connect your Git account, and configure the Worker in your own account. The [Worker package](deploy/cloudflare/) includes compiled WebAssembly and Thikana-Base weights, so it does not need a Rust build or model training.
 
 ```sh
 curl https://YOUR-WORKER.workers.dev/v1/detect \

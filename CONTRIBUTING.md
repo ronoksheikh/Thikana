@@ -1,15 +1,21 @@
 # Contributing
 
-Issues and pull requests are welcome. Explain the problem and the evidence behind a change, and run `cargo fmt --check` and `cargo test --locked`. Add focused tests for parsing, preprocessing, training mathematics, and any behavior that changes. Avoid unsafe code unless a measured benefit and correctness tests justify it. Do not commit customer addresses, credentials, generated customer datasets, or other personal information.
+Issues and pull requests are welcome. Describe the problem and the evidence behind your change. Before submitting, run:
 
-Areas for contribution:
+```sh
+cargo fmt --check
+cargo test --locked --workspace
+```
 
-- Import and verify licensed geographic source records, hierarchy, aliases, postal codes, and ambiguous names, with provenance and source versions.
-- Split source records and augmentation families before generation; create representative, manually verified evaluation sets, including privacy-preserving real addresses.
-- Implement the full augmentation specification and avoid retaining district labels after location information is destroyed.
-- Add minibatch training, validation metrics, checkpoint resumption, best-checkpoint selection, early stopping, calibration, and reproducible evaluation with baselines.
-- Test INT8 parity and accuracy on independent sets and reject regressions; tune thresholds for wrong-assignment risk.
-- Add the WASM package and parity tests, Worker example, Criterion/component benchmarks, and x86-64/ARM64 measurements.
-- Review security, API authentication, memory limits, and operational deployment.
+Add focused tests for behavior changes. Avoid unsafe code unless a measured benefit and correctness tests justify it. Keep customer addresses, credentials, and generated customer datasets out of the repository.
 
-Synthetic smoke metrics are not evidence of real-world accuracy.
+Contributions are especially useful in these areas:
+
+- Verify geographic records, aliases, postcodes, and ambiguous names against licensed sources. Include provenance and source versions.
+- Improve address generation and prevent examples from retaining a district label when location information has been lost.
+- Build independent evaluation sets with verified labels and source-separated location and augmentation families.
+- Improve calibration and measure accepted-prediction precision alongside coverage and wrong assignments.
+- Measure INT8 parity, inference latency, memory, and throughput on more platforms and realistic workloads.
+- Improve the browser and Worker integrations, API security, and deployment documentation.
+
+See [the evaluation report](docs/results.md) for current results and limitations. Synthetic examples alone do not establish real-world accuracy.
