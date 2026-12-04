@@ -1,0 +1,1516 @@
+{"address":"Daudkandi","label":7}
+{"address":"দাউদকান্দি","label":7}
+{"address":"Homna","label":7}
+{"address":"হোমনা","label":7}
+{"address":"Manoharganj","label":7}
+{"address":"মনোহরগঞ্জ","label":7}
+{"address":"Lalmai","label":7}
+{"address":"লালমাই","label":7}
+{"address":"Banchharampur","label":3}
+{"address":"বাঞ্ছারামপুর","label":3}
+{"address":"Bijoynagar","label":3}
+{"address":"বিজয়নগর","label":3}
+{"address":"Rangamati Sadar","label":55}
+{"address":"রাঙ্গামাটি সদর","label":55}
+{"address":"Naniarchar","label":55}
+{"address":"নানিয়ারচর","label":55}
+{"address":"Senbag","label":46}
+{"address":"সেনবাগ","label":46}
+{"address":"Chatkhil","label":46}
+{"address":"চাটখিল","label":46}
+{"address":"Matlab Dakkhin","label":8}
+{"address":"মতলব দক্ষিণ","label":8}
+{"address":"Kamalnagar","label":30}
+{"address":"কমলনগর","label":30}
+{"address":"Chandanaish","label":9}
+{"address":"চন্দনাইশ","label":9}
+{"address":"Satkania","label":9}
+{"address":"সাতকানিয়া","label":9}
+{"address":"Karnaphuli","label":9}
+{"address":"কর্ণফুলী","label":9}
+{"address":"Coxs Bazar Sadar","label":10}
+{"address":"কক্সবাজার সদর","label":10}
+{"address":"Chakaria","label":10}
+{"address":"চকরিয়া","label":10}
+{"address":"Maheshkhali","label":10}
+{"address":"মহেশখালী","label":10}
+{"address":"Khagrachhari Sadar","label":28}
+{"address":"খাগড়াছড়ি সদর","label":28}
+{"address":"Guimara","label":28}
+{"address":"গুইমারা","label":28}
+{"address":"Naikkhongchhari","label":0}
+{"address":"নাইক্ষ্যংছড়ি","label":0}
+{"address":"Thanchi","label":0}
+{"address":"থানচি","label":0}
+{"address":"Sirajganj Sadar","label":58}
+{"address":"সিরাজগঞ্জ সদর","label":58}
+{"address":"Pabna Sadar","label":48}
+{"address":"পাবনা সদর","label":48}
+{"address":"Chatmohar","label":48}
+{"address":"চাটমোহর","label":48}
+{"address":"Santhia","label":48}
+{"address":"সাঁথিয়া","label":48}
+{"address":"Sariakandi","label":2}
+{"address":"সারিয়াকান্দি","label":2}
+{"address":"Adamdighi","label":2}
+{"address":"আদমদিঘি","label":2}
+{"address":"Dhunat","label":2}
+{"address":"ধুনট","label":2}
+{"address":"Gabtali","label":2}
+{"address":"গাবতলী","label":2}
+{"address":"Puthia","label":53}
+{"address":"পুঠিয়া","label":53}
+{"address":"Natore Sadar","label":43}
+{"address":"নাটোর সদর","label":43}
+{"address":"Baraigram","label":43}
+{"address":"বড়াইগ্রাম","label":43}
+{"address":"Panchbibi","label":23}
+{"address":"পাঁচবিবি","label":23}
+{"address":"Patnitala","label":47}
+{"address":"পত্নিতলা","label":47}
+{"address":"Naogaon Sadar","label":47}
+{"address":"নওগাঁ সদর","label":47}
+{"address":"Porsha","label":47}
+{"address":"পোরশা","label":47}
+{"address":"Sapahar","label":47}
+{"address":"সাপাহার","label":47}
+{"address":"Abhaynagar","label":21}
+{"address":"অভয়নগর","label":21}
+{"address":"Bagharpara","label":21}
+{"address":"বাঘারপাড়া","label":21}
+{"address":"Meherpur Sadar","label":38}
+{"address":"মেহেরপুর সদর","label":38}
+{"address":"Damurhuda","label":11}
+{"address":"দামুড়হুদা","label":11}
+{"address":"Kushtia Sadar","label":29}
+{"address":"কুষ্টিয়া সদর","label":29}
+{"address":"Kumarkhali","label":29}
+{"address":"কুমারখালী","label":29}
+{"address":"Jhalokathi Sadar","label":24}
+{"address":"ঝালকাঠি সদর","label":24}
+{"address":"Bhandaria","label":49}
+{"address":"ভান্ডারিয়া","label":49}
+{"address":"Mehendiganj","label":5}
+{"address":"মেহেন্দিগঞ্জ","label":5}
+{"address":"Borhanuddin","label":6}
+{"address":"বোরহান উদ্দিন","label":6}
+{"address":"Patharghata","label":1}
+{"address":"পাথরঘাটা","label":1}
+{"address":"Taltali","label":1}
+{"address":"তালতলি","label":1}
+{"address":"Jaintapur","label":59}
+{"address":"জৈন্তাপুর","label":59}
+{"address":"Sylhet Sadar","label":59}
+{"address":"সিলেট সদর","label":59}
+{"address":"Kulaura","label":37}
+{"address":"কুলাউড়া","label":37}
+{"address":"Moulvibazar Sadar","label":37}
+{"address":"মৌলভীবাজার সদর","label":37}
+{"address":"Sreemangal","label":37}
+{"address":"শ্রীমঙ্গল","label":37}
+{"address":"Nabiganj","label":19}
+{"address":"নবীগঞ্জ","label":19}
+{"address":"Ajmiriganj","label":19}
+{"address":"আজমিরীগঞ্জ","label":19}
+{"address":"Sunamganj Sadar","label":60}
+{"address":"সুনামগঞ্জ সদর","label":60}
+{"address":"Dowarabazar","label":60}
+{"address":"দোয়ারাবাজার","label":60}
+{"address":"Damudya","label":61}
+{"address":"ডামুড্যা","label":61}
+{"address":"Tangail Sadar","label":62}
+{"address":"টাঙ্গাইল সদর","label":62}
+{"address":"Kalihati","label":62}
+{"address":"কালিহাতী","label":62}
+{"address":"Dhanbari","label":62}
+{"address":"ধনবাড়ী","label":62}
+{"address":"Pakundia","label":25}
+{"address":"পাকুন্দিয়া","label":25}
+{"address":"Nikli","label":25}
+{"address":"নিকলী","label":25}
+{"address":"Keraniganj","label":12}
+{"address":"কেরাণীগঞ্জ","label":12}
+{"address":"Dohar","label":12}
+{"address":"দোহার","label":12}
+{"address":"Munshiganj Sadar","label":34}
+{"address":"মুন্সিগঞ্জ সদর","label":34}
+{"address":"Louhajang","label":34}
+{"address":"লৌহজং","label":34}
+{"address":"Tongibari","label":34}
+{"address":"টংগীবাড়ি","label":34}
+{"address":"Shibchar","label":35}
+{"address":"শিবচর","label":35}
+{"address":"Panchagarh Sadar","label":51}
+{"address":"পঞ্চগড় সদর","label":51}
+{"address":"Lalmonirhat Sadar","label":31}
+{"address":"লালমনিরহাট সদর","label":31}
+{"address":"Aditmari","label":31}
+{"address":"আদিতমারী","label":31}
+{"address":"Domar","label":45}
+{"address":"ডোমার","label":45}
+{"address":"Dimla","label":45}
+{"address":"ডিমলা","label":45}
+{"address":"Gobindaganj","label":18}
+{"address":"গোবিন্দগঞ্জ","label":18}
+{"address":"Fulchhari","label":18}
+{"address":"ফুলছড়ি","label":18}
+{"address":"Thakurgaon Sadar","label":63}
+{"address":"ঠাকুরগাঁও সদর","label":63}
+{"address":"Mithapukur","label":54}
+{"address":"মিঠাপুকুর","label":54}
+{"address":"Bhaluka","label":33}
+{"address":"ভালুকা","label":33}
+{"address":"Purbadhala","label":40}
+{"address":"পূর্বধলা","label":40}
+{"address":"Eidgaon","label":10}
+{"address":"ঈদগাঁও","label":10}
+{"address":"Shayestaganj","label":19}
+{"address":"শায়েস্তাগঞ্জ","label":19}
+{"address":"Rajameher","label":7}
+{"address":"রাজামেহার","label":7}
+{"address":"Vani","label":7}
+{"address":"ভানী","label":7}
+{"address":"Jhalam","label":7}
+{"address":"ঝলম","label":7}
+{"address":"North Shilmuri","label":7}
+{"address":"উত্তর শিলমুড়ি","label":7}
+{"address":"Shakpur","label":7}
+{"address":"শাকপুর","label":7}
+{"address":"Chandla","label":7}
+{"address":"চান্দলা","label":7}
+{"address":"Malapara","label":7}
+{"address":"মালাপাড়া","label":7}
+{"address":"Dollai Nowabpur","label":7}
+{"address":"দোল্লাই নবাবপুর","label":7}
+{"address":"Borcoit","label":7}
+{"address":"বরকইট","label":7}
+{"address":"Moonshirhat","label":7}
+{"address":"মুন্সীরহাট","label":7}
+{"address":"Batisha","label":7}
+{"address":"বাতিসা","label":7}
+{"address":"Kankapait","label":7}
+{"address":"কনকাপৈত","label":7}
+{"address":"Goonabati","label":7}
+{"address":"গুনবতী","label":7}
+{"address":"Daudkandi","label":7}
+{"address":"দাউদকান্দি","label":7}
+{"address":"North Eliotgonj","label":7}
+{"address":"উত্তর ইলিয়টগঞ্জ","label":7}
+{"address":"South Eliotgonj","label":7}
+{"address":"দক্ষিন ইলিয়টগঞ্জ","label":7}
+{"address":"Zinglatoli","label":7}
+{"address":"জিংলাতলী","label":7}
+{"address":"Goalmari","label":7}
+{"address":"গোয়ালমারী","label":7}
+{"address":"Maruka","label":7}
+{"address":"মারুকা","label":7}
+{"address":"Mathabanga","label":7}
+{"address":"মাথাভাঙ্গা","label":7}
+{"address":"Kandirpar","label":7}
+{"address":"কান্দিরপাড়","label":7}
+{"address":"Uttarda","label":7}
+{"address":"উত্তরদা","label":7}
+{"address":"Akubpur","label":7}
+{"address":"আকুবপুর","label":7}
+{"address":"Chapitala","label":7}
+{"address":"চাপিতলা","label":7}
+{"address":"Ramachandrapur (North)","label":7}
+{"address":"রামচন্দ্রপুর (উত্তর)","label":7}
+{"address":"Bangadda","label":7}
+{"address":"বাঙ্গড্ডা","label":7}
+{"address":"Raykot","label":7}
+{"address":"রায়কোট","label":7}
+{"address":"Makrabpur","label":7}
+{"address":"মক্রবপুর","label":7}
+{"address":"Moishatua","label":7}
+{"address":"মৈশাতুয়া","label":7}
+{"address":"Chuwara","label":7}
+{"address":"চৌয়ারা","label":7}
+{"address":"Goliara","label":7}
+{"address":"গলিয়ারা","label":7}
+{"address":"Jorkanonwest","label":7}
+{"address":"জোড়কানন (পশ্চিম)","label":7}
+{"address":"Bagmara (North)","label":7}
+{"address":"বাগমারা (উত্তর)","label":7}
+{"address":"Perul (North)","label":7}
+{"address":"পেরুল (উত্তর)","label":7}
+{"address":"Vitikandi","label":7}
+{"address":"ভিটিকান্দি","label":7}
+{"address":"Zearkandi","label":7}
+{"address":"জিয়ারকান্দি","label":7}
+{"address":"Varella","label":7}
+{"address":"ভারেল্লা","label":7}
+{"address":"Burichang Sadar","label":7}
+{"address":"বুড়িচং সদর","label":7}
+{"address":"Bagmara (North)","label":7}
+{"address":"বাগমারা (উত্তর)","label":7}
+{"address":"Perul (North)","label":7}
+{"address":"পেরুল (উত্তর)","label":7}
+{"address":"Motigonj","label":15}
+{"address":"মতিগঞ্জ","label":15}
+{"address":"Yeakubpur","label":15}
+{"address":"ইয়াকুবপুর","label":15}
+{"address":"Talsahar","label":3}
+{"address":"তালশহর","label":3}
+{"address":"Majlishpur","label":3}
+{"address":"মজলিশপুর","label":3}
+{"address":"Badair","label":3}
+{"address":"বাদৈর","label":3}
+{"address":"Benauty","label":3}
+{"address":"বিনাউটি","label":3}
+{"address":"Goalnagar","label":3}
+{"address":"গোয়ালনগর","label":3}
+{"address":"Chunta","label":3}
+{"address":"চুন্টা","label":3}
+{"address":"Talshaharw","label":3}
+{"address":"তালশহর(পঃ)","label":3}
+{"address":"Dharkhar","label":3}
+{"address":"ধরখার","label":3}
+{"address":"Biddayakut","label":3}
+{"address":"বিদ্যাকুট","label":3}
+{"address":"Shamogram","label":3}
+{"address":"শ্যামগ্রাম","label":3}
+{"address":"Saifullyakandi","label":3}
+{"address":"ছয়ফুল্লাকান্দি","label":3}
+{"address":"Bancharampur","label":3}
+{"address":"বাঞ্ছারামপুর","label":3}
+{"address":"Ayabpur","label":3}
+{"address":"আইয়ুবপুর","label":3}
+{"address":"Salimabad","label":3}
+{"address":"ছলিমাবাদ","label":3}
+{"address":"Ujanchar","label":3}
+{"address":"উজানচর পূর্ব","label":3}
+{"address":"Pattan","label":3}
+{"address":"পত্তন","label":3}
+{"address":"Jibtali","label":55}
+{"address":"জীবতলি","label":55}
+{"address":"Kutukchari","label":55}
+{"address":"কুতুকছড়ি","label":55}
+{"address":"Balukhali","label":55}
+{"address":"বালুখালী","label":55}
+{"address":"Chitmorom","label":55}
+{"address":"চিৎমরম","label":55}
+{"address":"Aimachara","label":55}
+{"address":"আইমাছড়া","label":55}
+{"address":"Bangalhalia","label":55}
+{"address":"বাঙ্গালহালিয়া","label":55}
+{"address":"Dumdumya","label":55}
+{"address":"দুমদুম্যা","label":55}
+{"address":"Naniarchar","label":55}
+{"address":"নানিয়ারচর","label":55}
+{"address":"Newajpur","label":46}
+{"address":"নিয়াজপুর","label":46}
+{"address":"Sirajpur","label":46}
+{"address":"সিরাজপুর","label":46}
+{"address":"Jahajmara","label":46}
+{"address":"জাহাজমারা","label":46}
+{"address":"Charclerk","label":46}
+{"address":"চরক্লার্ক","label":46}
+{"address":"Dhanshiri","label":46}
+{"address":"ধানসিঁড়ি","label":46}
+{"address":"Dhanshalik","label":46}
+{"address":"ধানশালিক","label":46}
+{"address":"Nabipur","label":46}
+{"address":"নবীপুর","label":46}
+{"address":"Hat-Pukuria Ghatlabag","label":46}
+{"address":"হাট-পুকুরিয়া ঘাটলাবাগ","label":46}
+{"address":"Barogaon","label":46}
+{"address":"বারগাঁও","label":46}
+{"address":"Deoti","label":46}
+{"address":"দেওটি","label":46}
+{"address":"Shohodebpur (West)","label":8}
+{"address":"সহদেবপুর (পশ্চিম)","label":8}
+{"address":"Gohat (South)","label":8}
+{"address":"গোহাট (দক্ষিণ)","label":8}
+{"address":"Meher (North)","label":8}
+{"address":"মেহের (উত্তর)","label":8}
+{"address":"Suchipara (North)","label":8}
+{"address":"সুচিপাড়া (উত্তর)","label":8}
+{"address":"Raysree (South)","label":8}
+{"address":"রায়শ্রী (দক্ষিন)","label":8}
+{"address":"Raysree (North)","label":8}
+{"address":"রায়শ্রী (উত্তর)","label":8}
+{"address":"Rajrajeshwar","label":8}
+{"address":"রাজরাজেশ্বর","label":8}
+{"address":"Kalocho (South)","label":8}
+{"address":"কালচোঁ (দক্ষিণ)","label":8}
+{"address":"Barkul (East)","label":8}
+{"address":"বড়কুল (পূর্ব)","label":8}
+{"address":"Gandharbapur (North)","label":8}
+{"address":"গন্ধর্ব্যপুর (উত্তর)","label":8}
+{"address":"Banganbari","label":8}
+{"address":"বাগানবাড়ী","label":8}
+{"address":"Gazra","label":8}
+{"address":"গজরা","label":8}
+{"address":"Paikpara (South)","label":8}
+{"address":"পাইকপাড়া (দক্ষিণ)","label":8}
+{"address":"Faridgonj (South)","label":8}
+{"address":"ফরিদ্গঞ্জ (দক্ষিণ)","label":8}
+{"address":"Bangakha","label":30}
+{"address":"বাঙ্গাখাঁ","label":30}
+{"address":"Kusakhali","label":30}
+{"address":"কুশাখালী","label":30}
+{"address":"Charramoni Mohon","label":30}
+{"address":"চররমনী মোহন","label":30}
+{"address":"Charlorench","label":30}
+{"address":"চর লরেঞ্চ","label":30}
+{"address":"South Char Bangshi","label":30}
+{"address":"দক্ষিন চর বংশী","label":30}
+{"address":"Char Poragacha","label":30}
+{"address":"চর পোড়াগাছা","label":30}
+{"address":"Lamchar","label":30}
+{"address":"লামচর","label":30}
+{"address":"Swanirbor Rangunia","label":9}
+{"address":"স্বনির্ভর রাঙ্গুনিয়া","label":9}
+{"address":"Korerhat","label":9}
+{"address":"করেরহাট","label":9}
+{"address":"Mithanala","label":9}
+{"address":"মিঠানালা","label":9}
+{"address":"Kolagaon","label":9}
+{"address":"কোলাগাঁও","label":9}
+{"address":"Pukuria","label":9}
+{"address":"পুকুরিয়া","label":9}
+{"address":"Bailchhari","label":9}
+{"address":"বৈলছড়ি","label":9}
+{"address":"Barumchara","label":9}
+{"address":"বরম্নমচড়া","label":9}
+{"address":"Dhopachhari","label":9}
+{"address":"ধোপাছড়ী","label":9}
+{"address":"Amilaisi","label":9}
+{"address":"আমিলাইশ","label":9}
+{"address":"Satkania","label":9}
+{"address":"সাতকানিয়া","label":9}
+{"address":"Sonakania","label":9}
+{"address":"সোনাকানিয়া","label":9}
+{"address":"Adhunagar","label":9}
+{"address":"আধুনগর","label":9}
+{"address":"Chipatali","label":9}
+{"address":"ছিপাতলী","label":9}
+{"address":"Roshangiri","label":9}
+{"address":"রোসাংগিরী","label":9}
+{"address":"Eidgaon","label":10}
+{"address":"ঈদগাঁও","label":10}
+{"address":"Chowfaldandi","label":10}
+{"address":"চৌফলদন্ডী","label":10}
+{"address":"Jhilongjha","label":10}
+{"address":"ঝিলংঝা","label":10}
+{"address":"Kakhara","label":10}
+{"address":"কাকারা","label":10}
+{"address":"Khuntakhali","label":10}
+{"address":"খুটাখালী","label":10}
+{"address":"Bamobil Chari","label":10}
+{"address":"বামু বিলছড়ি","label":10}
+{"address":"Baraitali","label":10}
+{"address":"বড়ইতলী","label":10}
+{"address":"Harbang","label":10}
+{"address":"হারবাঙ্গ","label":10}
+{"address":"Ali Akbar Deil","label":10}
+{"address":"আলি আকবর ডেইল","label":10}
+{"address":"Lemsikhali","label":10}
+{"address":"লেমসিখালী","label":10}
+{"address":"Hoanak","label":10}
+{"address":"হোয়ানক","label":10}
+{"address":"Dhalghata","label":10}
+{"address":"ধলঘাটা","label":10}
+{"address":"Barabakia","label":10}
+{"address":"বড় বাকিয়া","label":10}
+{"address":"Rajakhali","label":10}
+{"address":"রাজাখালী","label":10}
+{"address":"Rajarkul","label":10}
+{"address":"রাজারকুল","label":10}
+{"address":"Whykong","label":10}
+{"address":"হোয়াইক্যং","label":10}
+{"address":"Saintmartin","label":10}
+{"address":"সেন্ট মার্টিন","label":10}
+{"address":"Khagrachhari Sadar","label":28}
+{"address":"খাগরাছড়ি সদর","label":28}
+{"address":"Kabakhali","label":28}
+{"address":"কবাখালী","label":28}
+{"address":"Mobachari","label":28}
+{"address":"মুবাছড়ি","label":28}
+{"address":"Guimara","label":28}
+{"address":"গুইমারা","label":28}
+{"address":"Tongkaboty","label":0}
+{"address":"টংকাবতী","label":0}
+{"address":"Alikadam Sadar","label":0}
+{"address":"আলীকদম সদর","label":0}
+{"address":"Alekyong","label":0}
+{"address":"আলেক্ষ্যং","label":0}
+{"address":"Fasiakhali","label":0}
+{"address":"ফাসিয়াখালী","label":0}
+{"address":"Rupushipara","label":0}
+{"address":"রূপসীপাড়া","label":0}
+{"address":"Thanchi Sadar","label":0}
+{"address":"থানচি সদর","label":0}
+{"address":"Baradhul","label":58}
+{"address":"বড়ধুল","label":58}
+{"address":"Sadia Chandpur","label":58}
+{"address":"সদিয়া চাঁদপুর","label":58}
+{"address":"Bhadraghat","label":58}
+{"address":"ভদ্রঘাট","label":58}
+{"address":"Khasrajbari","label":58}
+{"address":"খাসরাজবাড়ী","label":58}
+{"address":"Maijbari","label":58}
+{"address":"মাইজবাড়ী","label":58}
+{"address":"Tekani","label":58}
+{"address":"তেকানী","label":58}
+{"address":"Garadah","label":58}
+{"address":"গাড়াদহ","label":58}
+{"address":"Narina","label":58}
+{"address":"নরিনা","label":58}
+{"address":"Sheyalkol","label":58}
+{"address":"শিয়ালকোল","label":58}
+{"address":"Kowakhola","label":58}
+{"address":"কাওয়াখোলা","label":58}
+{"address":"Deshigram","label":58}
+{"address":"দেশীগ্রাম","label":58}
+{"address":"Bangala","label":58}
+{"address":"বাঙ্গালা","label":58}
+{"address":"Boropangashi","label":58}
+{"address":"বড়পাঙ্গাসী","label":58}
+{"address":"Nazirganj","label":48}
+{"address":"নাজিরগঞ্জ","label":48}
+{"address":"Khanmarich","label":48}
+{"address":"খানমরিচ","label":48}
+{"address":"Ashtamanisha","label":48}
+{"address":"অষ্টমণিষা","label":48}
+{"address":"Maligachha","label":48}
+{"address":"মালিগাছা","label":48}
+{"address":"Malanchi","label":48}
+{"address":"মালঞ্চি","label":48}
+{"address":"Puran Varenga","label":48}
+{"address":"পুরান ভারেঙ্গা","label":48}
+{"address":"Failjana","label":48}
+{"address":"ফৈলজানা","label":48}
+{"address":"Dhulauri","label":48}
+{"address":"ধুলাউড়ি","label":48}
+{"address":"Khetupara","label":48}
+{"address":"ক্ষেতুপাড়া","label":48}
+{"address":"Demra","label":48}
+{"address":"ডেমড়া","label":48}
+{"address":"Murail","label":2}
+{"address":"মুরইল","label":2}
+{"address":"Nishindara","label":2}
+{"address":"নিশিন্দারা","label":2}
+{"address":"Shakharia","label":2}
+{"address":"শাখারিয়া","label":2}
+{"address":"Narchi","label":2}
+{"address":"নারচী","label":2}
+{"address":"Asekpur","label":2}
+{"address":"আশেকপুর","label":2}
+{"address":"Amrul","label":2}
+{"address":"আমরুল","label":2}
+{"address":"Chhatiangram","label":2}
+{"address":"ছাতিয়ানগ্রাম","label":2}
+{"address":"Adamdighi","label":2}
+{"address":"আদমদিঘি","label":2}
+{"address":"Bhatgram","label":2}
+{"address":"ভাটগ্রাম","label":2}
+{"address":"Balua","label":2}
+{"address":"বালুয়া","label":2}
+{"address":"Pakulla","label":2}
+{"address":"পাকুল্ল্যা","label":2}
+{"address":"Chikashi","label":2}
+{"address":"চিকাশী","label":2}
+{"address":"Dakshinpara","label":2}
+{"address":"দক্ষিণপাড়া","label":2}
+{"address":"Naruamala","label":2}
+{"address":"নাড়ুয়ামালা","label":2}
+{"address":"Nepaltali","label":2}
+{"address":"নেপালতলী","label":2}
+{"address":"Gabtali","label":2}
+{"address":"গাবতলি","label":2}
+{"address":"Kusumbi","label":2}
+{"address":"কুসুম্বী","label":2}
+{"address":"Mokamtala","label":2}
+{"address":"মোকামতলা","label":2}
+{"address":"Raynagar","label":2}
+{"address":"রায়নগর","label":2}
+{"address":"Horogram","label":53}
+{"address":"হড়গ্রাম","label":53}
+{"address":"Parila","label":53}
+{"address":"পারিলা","label":53}
+{"address":"Deluabari","label":53}
+{"address":"দেলুয়াবাড়ী","label":53}
+{"address":"Raighati","label":53}
+{"address":"রায়ঘাটি","label":53}
+{"address":"Sardah","label":53}
+{"address":"সরদহ","label":53}
+{"address":"Puthia","label":53}
+{"address":"পুঠিয়া","label":53}
+{"address":"Shilmaria","label":53}
+{"address":"শিলমাড়িয়া","label":53}
+{"address":"Jewpara","label":53}
+{"address":"জিউপাড়া","label":53}
+{"address":"Pakuria","label":53}
+{"address":"পাকুড়িয়া","label":53}
+{"address":"Asariadaha","label":53}
+{"address":"আষাড়িয়াদহ","label":53}
+{"address":"Badhair","label":53}
+{"address":"বাধাইড়","label":53}
+{"address":"Basupara","label":53}
+{"address":"বাসুপাড়া","label":53}
+{"address":"Gualkandi","label":53}
+{"address":"গোয়ালকান্দি","label":53}
+{"address":"Hamirkutsa","label":53}
+{"address":"হামিরকুৎসা","label":53}
+{"address":"Piprul","label":43}
+{"address":"পিপরুল","label":43}
+{"address":"Biprobelghoria","label":43}
+{"address":"বিপ্রবেলঘড়িয়া","label":43}
+{"address":"Chhatni","label":43}
+{"address":"ছাতনী","label":43}
+{"address":"Tebaria","label":43}
+{"address":"তেবাড়িয়া","label":43}
+{"address":"Kaphuria","label":43}
+{"address":"কাফুরিয়া","label":43}
+{"address":"Sukash","label":43}
+{"address":"শুকাশ","label":43}
+{"address":"Chamari","label":43}
+{"address":"চামারী","label":43}
+{"address":"Chaugram","label":43}
+{"address":"চৌগ্রাম","label":43}
+{"address":"Baraigram","label":43}
+{"address":"বড়াইগ্রাম","label":43}
+{"address":"Zonail","label":43}
+{"address":"জোনাইল","label":43}
+{"address":"Chongdhupoil","label":43}
+{"address":"চংধুপইল","label":43}
+{"address":"Oalia","label":43}
+{"address":"ওয়ালিয়া","label":43}
+{"address":"Durduria","label":43}
+{"address":"দুড়দুরিয়া","label":43}
+{"address":"Tulshiganga","label":23}
+{"address":" তুলশীগংগা","label":23}
+{"address":"Boratara","label":23}
+{"address":"বড়তারা","label":23}
+{"address":"Amdai","label":23}
+{"address":"আমদই","label":23}
+{"address":"Char Anupnagar","label":44}
+{"address":"চর অনুপনগর","label":44}
+{"address":"Debinagar","label":44}
+{"address":"দেবীনগর","label":44}
+{"address":"Chowdala","label":44}
+{"address":"চৌডালা","label":44}
+{"address":"Nezampur","label":44}
+{"address":"নেজামপুর","label":44}
+{"address":"Daldoli","label":44}
+{"address":"দলদলী","label":44}
+{"address":"Chakkirti","label":44}
+{"address":"চককির্তী","label":44}
+{"address":"Ghorapakhia","label":44}
+{"address":"ঘোড়াপাখিয়া","label":44}
+{"address":"Chandas","label":47}
+{"address":"চাঁন্দাশ","label":47}
+{"address":"Balubhara","label":47}
+{"address":"বালুভরা","label":47}
+{"address":"Patnitala","label":47}
+{"address":"পত্নীতলা","label":47}
+{"address":"Chandannagar","label":47}
+{"address":"চন্দননগর","label":47}
+{"address":"Sremantapur","label":47}
+{"address":"শ্রীমন্তপুর","label":47}
+{"address":"Paranpur","label":47}
+{"address":"পরানপুর","label":47}
+{"address":"Kashopara","label":47}
+{"address":"কাঁশোকাপুর","label":47}
+{"address":"Shahagola","label":47}
+{"address":"শাহাগোলা","label":47}
+{"address":"Khatteshawr","label":47}
+{"address":"খট্টেশ্বর রাণীনগর","label":47}
+{"address":"Barshail","label":47}
+{"address":"বর্ষাইল","label":47}
+{"address":"Kritipur","label":47}
+{"address":"কির্ত্তিপুর","label":47}
+{"address":"Shailgachhi","label":47}
+{"address":"শৈলগাছী","label":47}
+{"address":"Nitpur","label":47}
+{"address":"নিতপুর","label":47}
+{"address":"Chhaor","label":47}
+{"address":"ছাওড়","label":47}
+{"address":"Sapahar","label":47}
+{"address":"সাপাহার","label":47}
+{"address":"Aihai","label":47}
+{"address":"আইহাই","label":47}
+{"address":"Goala","label":47}
+{"address":"গোয়ালা","label":47}
+{"address":"Bhojgati","label":21}
+{"address":"ভোজগাতি","label":21}
+{"address":"Dhakuria","label":21}
+{"address":"ঢাকুরিয়া","label":21}
+{"address":"Darajhat","label":21}
+{"address":"দরাজহাট","label":21}
+{"address":"Bandabilla","label":21}
+{"address":"বন্দবিলা","label":21}
+{"address":"Basuari","label":21}
+{"address":"বাসুয়াড়ী","label":21}
+{"address":"Dohakula","label":21}
+{"address":"দোহাকুলা","label":21}
+{"address":"Dhuliani","label":21}
+{"address":"ধুলিয়ানী","label":21}
+{"address":"Hajirbagh","label":21}
+{"address":"হাজিরবাগ","label":21}
+{"address":"Sufalakati","label":21}
+{"address":"সুফলাকাটি","label":21}
+{"address":"Bidyanandakati","label":21}
+{"address":"বিদ্যানন্দকাটি","label":21}
+{"address":"Narendrapur","label":21}
+{"address":"নরেন্দ্রপুর","label":21}
+{"address":"Bagachra","label":21}
+{"address":"বাগআচড়া","label":21}
+{"address":"Putkhali","label":21}
+{"address":"পুটখালী","label":21}
+{"address":"Kayba","label":21}
+{"address":"কায়বা","label":21}
+{"address":"Khajra","label":57}
+{"address":"খাজরা","label":57}
+{"address":"Pratapnagar","label":57}
+{"address":"প্রতাপনগর","label":57}
+{"address":"Keragachhi","label":57}
+{"address":"কেঁড়াগাছি","label":57}
+{"address":"Deara","label":57}
+{"address":"দেয়ারা","label":57}
+{"address":"Fingri","label":57}
+{"address":"ফিংড়ি","label":57}
+{"address":"Dhulihar","label":57}
+{"address":"ধুলিহর","label":57}
+{"address":"Ghona","label":57}
+{"address":"ঘোনা","label":57}
+{"address":"Agardari","label":57}
+{"address":"আগরদাড়ী","label":57}
+{"address":"Ishwaripur","label":57}
+{"address":"ঈশ্বরীপুর","label":57}
+{"address":"Kaikhali","label":57}
+{"address":"কৈখালী","label":57}
+{"address":"Nagarghata","label":57}
+{"address":"নগরঘাটা","label":57}
+{"address":"Khalilnagar","label":57}
+{"address":"খলিলনগর","label":57}
+{"address":"Champaphul","label":57}
+{"address":"চাম্পাফুল","label":57}
+{"address":"Nalta","label":57}
+{"address":"নলতা","label":57}
+{"address":"Amdah","label":38}
+{"address":"আমদহ","label":38}
+{"address":"Motmura","label":38}
+{"address":"মটমুড়া","label":38}
+{"address":"Kathuli","label":38}
+{"address":"কাথুলী","label":38}
+{"address":"Mulia","label":42}
+{"address":"মুলিয়া","label":42}
+{"address":"Naldi","label":42}
+{"address":"নলদী","label":42}
+{"address":"Mallikpur","label":42}
+{"address":"মল্লিকপুর","label":42}
+{"address":"Baioshona","label":42}
+{"address":"বাঐসোনা","label":42}
+{"address":"Begumpur","label":11}
+{"address":"বেগমপুর","label":11}
+{"address":"Kashkorara","label":11}
+{"address":"খাসকররা","label":11}
+{"address":"Damurhuda","label":11}
+{"address":"দামুড়হুদা","label":11}
+{"address":"Kurulgachhi","label":11}
+{"address":"কুড়ালগাছী","label":11}
+{"address":"Perkrishnopur Madna","label":11}
+{"address":"পারকৃষ্ণপুর মদনা","label":11}
+{"address":"Goswami Durgapur","label":29}
+{"address":"গোস্বামী দুর্গাপুর","label":29}
+{"address":"Shelaidah","label":29}
+{"address":"শিলাইদহ","label":29}
+{"address":"Nandolalpur","label":29}
+{"address":"নন্দলালপুর","label":29}
+{"address":"Shomospur","label":29}
+{"address":"শোমসপুর","label":29}
+{"address":"Amla","label":29}
+{"address":"আমলা","label":29}
+{"address":"Piarpur","label":29}
+{"address":"পিয়ারপুর","label":29}
+{"address":"Bahirchar","label":29}
+{"address":"বাহিরচর","label":29}
+{"address":"Talkhari","label":36}
+{"address":"তালখড়ি","label":36}
+{"address":"Arpara","label":36}
+{"address":"আড়পাড়া","label":36}
+{"address":"Satrijitpur","label":36}
+{"address":"শত্রুজিৎপুর","label":36}
+{"address":"Gopalgram","label":36}
+{"address":"গোপালগ্রাম","label":36}
+{"address":"Deluti","label":26}
+{"address":"দেলুটি","label":26}
+{"address":"Atra Gilatola","label":26}
+{"address":"আটরা গিলাতলা","label":26}
+{"address":"Aichgati","label":26}
+{"address":"আইচগাতী","label":26}
+{"address":"Noihati","label":26}
+{"address":"নৈহাটি","label":26}
+{"address":"Shorafpur","label":26}
+{"address":"শরাফপুর","label":26}
+{"address":"Vandarkot","label":26}
+{"address":"ভান্ডারকোট","label":26}
+{"address":"Kamarkhola","label":26}
+{"address":"কামারখোলা","label":26}
+{"address":"Koilashgonj","label":26}
+{"address":"কৈলাশগঞ্জ","label":26}
+{"address":"Naldha-Mouvhog","label":4}
+{"address":"নলধা-মৌভোগ","label":4}
+{"address":"Chunkhola","label":4}
+{"address":"চুনখোলা","label":4}
+{"address":"Dhanshagor","label":4}
+{"address":"ধানসাগর","label":4}
+{"address":"Khontakata","label":4}
+{"address":"খোন্তাকাটা","label":4}
+{"address":"Uzzalkur","label":4}
+{"address":"উজলকুড়","label":4}
+{"address":"Baintala","label":4}
+{"address":"বাইনতলা","label":4}
+{"address":"Hurka","label":4}
+{"address":"হুড়কা","label":4}
+{"address":"Bastoli","label":4}
+{"address":"বাঁশতলী","label":4}
+{"address":"Putikhali","label":4}
+{"address":"পুটিখালী","label":4}
+{"address":"Chingrakhali","label":4}
+{"address":"চিংড়াখালী","label":4}
+{"address":"Hoglapasha","label":4}
+{"address":"হোগলাপাশা","label":4}
+{"address":"Raripara","label":4}
+{"address":"রাড়ীপাড়া","label":4}
+{"address":"Chila","label":4}
+{"address":"চিলা","label":4}
+{"address":"Ganna","label":22}
+{"address":"গান্না","label":22}
+{"address":"Porahati","label":22}
+{"address":"পোড়াহাটী","label":22}
+{"address":"Ghorshal","label":22}
+{"address":"ঘোড়শাল","label":22}
+{"address":"Tribeni","label":22}
+{"address":"ত্রিবেনী","label":22}
+{"address":"Joradah","label":22}
+{"address":"জোড়াদহ","label":22}
+{"address":"Trilochanpur","label":22}
+{"address":"ত্রিলোচনপুর","label":22}
+{"address":"Kushna","label":22}
+{"address":"কুশনা","label":22}
+{"address":"Sbk","label":22}
+{"address":"এস, বি, কে","label":22}
+{"address":"Sekherhat","label":24}
+{"address":"শেখেরহাট","label":24}
+{"address":"Patikhalghata","label":24}
+{"address":"পাটিখালঘাটা","label":24}
+{"address":"Galua","label":24}
+{"address":"গালুয়া","label":24}
+{"address":"Shurjamoni","label":50}
+{"address":"সূর্য্যমনি","label":50}
+{"address":"Dhulia","label":50}
+{"address":"ধুলিয়া","label":50}
+{"address":"Deuli Subidkhali","label":50}
+{"address":"দেউলী সুবিদখালী","label":50}
+{"address":"Kakrabunia","label":50}
+{"address":"কাকড়াবুনিয়া","label":50}
+{"address":"Golkhali","label":50}
+{"address":"গোলখালী","label":50}
+{"address":"Dakua","label":50}
+{"address":"ডাকুয়া","label":50}
+{"address":"Chiknikandi","label":50}
+{"address":"চিকনিকান্দী","label":50}
+{"address":"Kodomtala","label":49}
+{"address":"কদমতলা","label":49}
+{"address":"Kolakhali","label":49}
+{"address":"কলাখালী","label":49}
+{"address":"Pattashi","label":49}
+{"address":"পত্তাশি","label":49}
+{"address":"Vitabaria","label":49}
+{"address":"ভিটাবাড়িয়া","label":49}
+{"address":"Nodmulla","label":49}
+{"address":"নদমূলা শিয়ালকাঠী","label":49}
+{"address":"Mirukhali","label":49}
+{"address":"মিরুখালী","label":49}
+{"address":"Daudkhali","label":49}
+{"address":"দাউদখালী","label":49}
+{"address":"Atghorkuriana","label":49}
+{"address":"আটঘর কুড়িয়ানা","label":49}
+{"address":"Jolabari","label":49}
+{"address":"জলাবাড়ী","label":49}
+{"address":"Sarengkathi","label":49}
+{"address":"সারেংকাঠী","label":49}
+{"address":"Charbaria","label":5}
+{"address":"চরবাড়িয়া","label":5}
+{"address":"Chandpura","label":5}
+{"address":"চাঁদপুরা","label":5}
+{"address":"Shatla","label":5}
+{"address":"সাতলা","label":5}
+{"address":"Saliabakpur","label":5}
+{"address":"সলিয়াবাকপুর","label":5}
+{"address":"Mahilara","label":5}
+{"address":"মাহিলারা","label":5}
+{"address":"Rajihar","label":5}
+{"address":"রাজিহার","label":5}
+{"address":"Andarmanik","label":5}
+{"address":"আন্দারমানিক","label":5}
+{"address":"Mehendigong","label":5}
+{"address":"মেহেন্দিগঞ্জ","label":5}
+{"address":"Alimabad","label":5}
+{"address":"আলিমাবাদ","label":5}
+{"address":"Batamara","label":5}
+{"address":"বাটামারা","label":5}
+{"address":"Westilisa","label":6}
+{"address":"পশ্চিম ইলিশা","label":6}
+{"address":"Charshamya","label":6}
+{"address":"চরসামাইয়া","label":6}
+{"address":"North Digholdi","label":6}
+{"address":"উত্তর দিঘলদী","label":6}
+{"address":"Pakshia","label":6}
+{"address":"পক্ষিয়া","label":6}
+{"address":"Charkolmi","label":6}
+{"address":"চরকলমী","label":6}
+{"address":"Hazarigonj","label":6}
+{"address":"হাজারীগঞ্জ","label":6}
+{"address":"Madua","label":6}
+{"address":"মেদুয়া","label":6}
+{"address":"Char Khalipa","label":6}
+{"address":"চর খলিফা","label":6}
+{"address":"North Sakuchia","label":6}
+{"address":"উত্তর সাকুচিয়া","label":6}
+{"address":"Shambupur","label":6}
+{"address":"শম্ভুপুর","label":6}
+{"address":"Ramagonj","label":6}
+{"address":"রমাগঞ্জ","label":6}
+{"address":"Farajgonj","label":6}
+{"address":"ফরাজগঞ্জ","label":6}
+{"address":"Athrogasia","label":1}
+{"address":"আঠারগাছিয়া","label":1}
+{"address":"Noltona","label":1}
+{"address":"নলটোনা","label":1}
+{"address":"Bibichini","label":1}
+{"address":"বিবিচিন","label":1}
+{"address":"Mokamia","label":1}
+{"address":"মোকামিয়া","label":1}
+{"address":"Raihanpur","label":1}
+{"address":"রায়হানপুর","label":1}
+{"address":"Patharghata","label":1}
+{"address":"পাথরঘাটা","label":1}
+{"address":"Karibaria","label":1}
+{"address":"কড়ইবাড়ীয়া","label":1}
+{"address":"West Poilanpur","label":59}
+{"address":"পশ্চিম পৈলনপুর","label":59}
+{"address":"Boaljur","label":59}
+{"address":"বোয়ালজুর","label":59}
+{"address":"Goalabazar","label":59}
+{"address":"গোয়ালাবাজার","label":59}
+{"address":"Khajanchi","label":59}
+{"address":"খাজাঞ্চী","label":59}
+{"address":"Budhbaribazar","label":59}
+{"address":"বুধবারীবাজার","label":59}
+{"address":"Sharifganj","label":59}
+{"address":"শরিফগঞ্জ","label":59}
+{"address":"Rustampur","label":59}
+{"address":"রুস্তমপুর","label":59}
+{"address":"Paschim Jaflong","label":59}
+{"address":"পশ্চিম জাফলং","label":59}
+{"address":"Purba Jaflong","label":59}
+{"address":"পূর্ব জাফলং","label":59}
+{"address":"Jaintapur","label":59}
+{"address":"জৈন্তাপুর","label":59}
+{"address":"Darbast","label":59}
+{"address":"দরবস্ত","label":59}
+{"address":"Moglabazar","label":59}
+{"address":"মোগলাবাজার","label":59}
+{"address":"Uttar Shahbajpur","label":37}
+{"address":"উত্তর শাহবাজপুর","label":37}
+{"address":"Dakkhin Shahbajpur","label":37}
+{"address":"দক্ষিণ শাহবাজপুর","label":37}
+{"address":"Shamshernagar","label":37}
+{"address":"শমশেরনগর","label":37}
+{"address":"Baramchal","label":37}
+{"address":"বরমচাল","label":37}
+{"address":"Bhukshimail","label":37}
+{"address":"ভূকশিমইল","label":37}
+{"address":"Kulaura","label":37}
+{"address":"কুলাউড়া","label":37}
+{"address":"Apar Kagabala","label":37}
+{"address":"আপার কাগাবলা","label":37}
+{"address":"Akhailkura","label":37}
+{"address":"আখাইলকুড়া","label":37}
+{"address":"Nazirabad","label":37}
+{"address":"নাজিরাবাদ","label":37}
+{"address":"Kamarchak","label":37}
+{"address":"কামারচাক","label":37}
+{"address":"Bhunabir","label":37}
+{"address":"ভূনবীর","label":37}
+{"address":"Sreemangal","label":37}
+{"address":"শ্রীমঙ্গল","label":37}
+{"address":"Satgaon","label":37}
+{"address":"সাতগাঁও","label":37}
+{"address":"Jafornagar","label":37}
+{"address":"জায়ফরনগর","label":37}
+{"address":"Gualbari","label":37}
+{"address":"গোয়ালবাড়ী","label":37}
+{"address":"Barabhakoir Paschim","label":19}
+{"address":"বড় ভাকৈর (পশ্চিম)","label":19}
+{"address":"Aushkandi","label":19}
+{"address":"আউশকান্দি","label":19}
+{"address":"Jolsuka","label":19}
+{"address":"জলসুখা","label":19}
+{"address":"Khagaura","label":19}
+{"address":"খাগাউড়া","label":19}
+{"address":"Kagapasha","label":19}
+{"address":"কাগাপাশা","label":19}
+{"address":"Mandari","label":19}
+{"address":"মন্দরী","label":19}
+{"address":"Pailarkandi","label":19}
+{"address":"পৈলারকান্দি","label":19}
+{"address":"Muriauk","label":19}
+{"address":"মুড়িয়াউক","label":19}
+{"address":"Nurpur","label":19}
+{"address":"নুরপুর","label":19}
+{"address":"Shayestaganj","label":19}
+{"address":"শায়েস্তাগঞ্জ","label":19}
+{"address":"Adaoir","label":19}
+{"address":"আদাঐর","label":19}
+{"address":"Aptabnagar","label":60}
+{"address":"আপ্তাবনগর","label":60}
+{"address":"Laxmansree","label":60}
+{"address":"লক্ষণশ্রী","label":60}
+{"address":"Kathair","label":60}
+{"address":"কাঠইর","label":60}
+{"address":"Dargapasha","label":60}
+{"address":"দরগাপাশা","label":60}
+{"address":"Khurma North","label":60}
+{"address":"খুরমা উত্তর","label":60}
+{"address":"Dolarbazar","label":60}
+{"address":"দোলারবাজার","label":60}
+{"address":"Chilaura Holdipur","label":60}
+{"address":"চিলাউড়া হলদিপুর","label":60}
+{"address":"Dowarabazar","label":60}
+{"address":"দোয়ারাবাজার","label":60}
+{"address":"Bordal South","label":60}
+{"address":"বড়দল দক্ষিণ","label":60}
+{"address":"Bongshikunda South","label":60}
+{"address":"বংশীকুন্ডা দক্ষিণ","label":60}
+{"address":"Dharmapasha Sadar","label":60}
+{"address":"ধর্মপাশা সদর","label":60}
+{"address":"Sukhair Rajapur North","label":60}
+{"address":"সুখাইড় রাজাপুর উত্তর","label":60}
+{"address":"Habibpur","label":60}
+{"address":"হবিবপুর","label":60}
+{"address":"Charmandalia","label":41}
+{"address":"চরমান্দালিয়া","label":41}
+{"address":"Ekduaria","label":41}
+{"address":"একদুয়ারিয়া","label":41}
+{"address":"Khidirpur","label":41}
+{"address":"খিদিরপুর","label":41}
+{"address":"Alokbali","label":41}
+{"address":"আলোকবালী","label":41}
+{"address":"Mahishasura","label":41}
+{"address":"মহিষাশুড়া","label":41}
+{"address":"Paikarchar","label":41}
+{"address":"পাইকারচর","label":41}
+{"address":"Amdia","label":41}
+{"address":"আমদিয়া ২","label":41}
+{"address":"Alipura","label":41}
+{"address":"অলিপুরা","label":41}
+{"address":"Charmadhua","label":41}
+{"address":"চরমধুয়া","label":41}
+{"address":"Marjal","label":41}
+{"address":"মরজাল","label":41}
+{"address":"Moktarpur","label":17}
+{"address":"মোক্তারপুর","label":17}
+{"address":"Atabaha","label":17}
+{"address":"আটাবহ","label":17}
+{"address":"Basan","label":17}
+{"address":"বাসন","label":17}
+{"address":"Barmi","label":17}
+{"address":"বরমী","label":17}
+{"address":"Tulasar","label":61}
+{"address":"তুলাসার","label":61}
+{"address":"Shulpara","label":61}
+{"address":"শৌলপাড়া","label":61}
+{"address":"Garishar","label":61}
+{"address":"ঘড়িষার","label":61}
+{"address":"Zajira Sadar","label":61}
+{"address":"জাজিরা সদর","label":61}
+{"address":"Palerchar","label":61}
+{"address":"পালেরচর","label":61}
+{"address":"Purba Nawdoba","label":61}
+{"address":"পুর্ব নাওডোবা","label":61}
+{"address":"Kachikata","label":61}
+{"address":"কাচিকাঁটা","label":61}
+{"address":"Charvaga","label":61}
+{"address":"চরভাগা","label":61}
+{"address":"Bishnandi","label":39}
+{"address":"বিশনন্দী","label":39}
+{"address":"Highjadi","label":39}
+{"address":"হাইজাদী","label":39}
+{"address":"Kagkanda","label":39}
+{"address":"খাগকান্দা","label":39}
+{"address":"Mograpara","label":39}
+{"address":"মোগরাপাড়া","label":39}
+{"address":"Fulki","label":62}
+{"address":"ফুলকি","label":62}
+{"address":"Kauljani","label":62}
+{"address":"কাউলজানী","label":62}
+{"address":"Elasin","label":62}
+{"address":"এলাসিন","label":62}
+{"address":"Atia","label":62}
+{"address":"আটিয়া","label":62}
+{"address":"Aronkhola","label":62}
+{"address":"অরণখোলা","label":62}
+{"address":"Mahera","label":62}
+{"address":"মহেড়া","label":62}
+{"address":"Bastail","label":62}
+{"address":"বাঁশতৈল","label":62}
+{"address":"Baora","label":62}
+{"address":"ভাওড়া","label":62}
+{"address":"Dhuburia","label":62}
+{"address":"ধুবড়িয়া","label":62}
+{"address":"Kakrajan","label":62}
+{"address":"কাকড়াজান","label":62}
+{"address":"Karatia","label":62}
+{"address":"করটিয়া","label":62}
+{"address":"Hugra","label":62}
+{"address":"হুগড়া","label":62}
+{"address":"Katuli","label":62}
+{"address":"কাতুলী","label":62}
+{"address":"Shahadebpur","label":62}
+{"address":"সহদেবপুর","label":62}
+{"address":"Paikora","label":62}
+{"address":"পাইকড়া","label":62}
+{"address":"Gohaliabari","label":62}
+{"address":"গোহালিয়াবাড়ী","label":62}
+{"address":"Bolibodrow","label":62}
+{"address":"বলিভদ্র","label":62}
+{"address":"Chawganga","label":25}
+{"address":"চৌগাংগা","label":25}
+{"address":"Raytoti","label":25}
+{"address":"রায়টুটি","label":25}
+{"address":"Kargaon","label":25}
+{"address":"কারগাঁও","label":25}
+{"address":"Taljanga","label":25}
+{"address":"তালজাঙ্গা","label":25}
+{"address":"Rauti","label":25}
+{"address":"রাউতি","label":25}
+{"address":"Araibaria","label":25}
+{"address":"আড়াইবাড়িয়া","label":25}
+{"address":"Pumdi","label":25}
+{"address":"পুমদি","label":25}
+{"address":"Pakundia","label":25}
+{"address":"পাকন্দিয়া","label":25}
+{"address":"Ramdi","label":25}
+{"address":"রামদী","label":25}
+{"address":"Gobaria Abdullahpur","label":25}
+{"address":"গোবরিয়া আব্দুল্লাহপুর","label":25}
+{"address":"Maizkhapan","label":25}
+{"address":"মাইজখাপন","label":25}
+{"address":"Chowddoshata","label":25}
+{"address":"চৌদ্দশত","label":25}
+{"address":"Danapatuli","label":25}
+{"address":"দানাপাটুলী","label":25}
+{"address":"Gunodhar","label":25}
+{"address":"গুনধর","label":25}
+{"address":"Sararchar","label":25}
+{"address":"সরারচর","label":25}
+{"address":"Boliardi","label":25}
+{"address":"বলিয়ার্দী","label":25}
+{"address":"Austagram Sadar","label":25}
+{"address":"অষ্টগ্রাম সদর","label":25}
+{"address":"Keoarjore","label":25}
+{"address":"কেওয়ারজোর","label":25}
+{"address":"Harukandi","label":32}
+{"address":"হারুকান্দি","label":32}
+{"address":"Putile","label":32}
+{"address":"পুটাইল","label":32}
+{"address":"Hatipara","label":32}
+{"address":"হাটিপাড়া","label":32}
+{"address":"Baliyakhora","label":32}
+{"address":"বালিয়াখোড়া","label":32}
+{"address":"Ulayel","label":32}
+{"address":"উলাইল","label":32}
+{"address":"Klia","label":32}
+{"address":"কলিয়া","label":32}
+{"address":"Buyra","label":32}
+{"address":"বায়রা","label":32}
+{"address":"Dhamsona","label":12}
+{"address":"ধামসোনা","label":12}
+{"address":"Aminbazar","label":12}
+{"address":"আমিনবাজার","label":12}
+{"address":"Kushura","label":12}
+{"address":"কুশুরা","label":12}
+{"address":"Sanora","label":12}
+{"address":"সানোড়া","label":12}
+{"address":"Rowail","label":12}
+{"address":"রোয়াইল","label":12}
+{"address":"Nannar","label":12}
+{"address":"নান্নার","label":12}
+{"address":"Sakta","label":12}
+{"address":"শাক্তা","label":12}
+{"address":"Suvadda","label":12}
+{"address":"শুভাঢ্যা","label":12}
+{"address":"Baruakhali","label":12}
+{"address":"বারুয়াখালী","label":12}
+{"address":"Kalakopa","label":12}
+{"address":"কলাকোপা","label":12}
+{"address":"Barrah","label":12}
+{"address":"বাহ্রা","label":12}
+{"address":"Patabhog","label":34}
+{"address":"পাঢাভোগ","label":34}
+{"address":"Kolapara","label":34}
+{"address":"কুলাপাড়া","label":34}
+{"address":"Rarikhal","label":34}
+{"address":"রাঢ়ীখাল","label":34}
+{"address":"Chitracoat","label":34}
+{"address":"চিত্রকোট","label":34}
+{"address":"Malkhanagar","label":34}
+{"address":"মালখানগর","label":34}
+{"address":"Khidirpara","label":34}
+{"address":"খিদিরপাড়া","label":34}
+{"address":"Gaodia","label":34}
+{"address":"গাওদিয়া","label":34}
+{"address":"Baushia","label":34}
+{"address":"বাউশিয়া","label":34}
+{"address":"Vaberchar","label":34}
+{"address":"ভবেরচর","label":34}
+{"address":"Guagachia","label":34}
+{"address":"গুয়াগাছিয়া","label":34}
+{"address":"Kamarkhara","label":34}
+{"address":"কামারখাড়া","label":34}
+{"address":"Mijanpur","label":52}
+{"address":"মিজানপুর","label":52}
+{"address":"Jashai","label":52}
+{"address":"যশাই","label":52}
+{"address":"Mourat","label":52}
+{"address":"মৌরাট","label":52}
+{"address":"Kalimahar","label":52}
+{"address":"কলিমহর","label":52}
+{"address":"Janjal","label":52}
+{"address":"জঙ্গল","label":52}
+{"address":"Shawrail","label":52}
+{"address":"সাওরাইল","label":52}
+{"address":"Mrigi","label":52}
+{"address":"মৃগী","label":52}
+{"address":"Sirkhara","label":35}
+{"address":"শিড়খাড়া","label":35}
+{"address":"Shibchar","label":35}
+{"address":"শিবচর","label":35}
+{"address":"Ditiyakhando","label":35}
+{"address":"দ্বিতীয়খন্ড","label":35}
+{"address":"Sannasirchar","label":35}
+{"address":"সন্যাসিরচর","label":35}
+{"address":"Vhandarikandi","label":35}
+{"address":"ভান্ডারীকান্দি","label":35}
+{"address":"Bahertala South","label":35}
+{"address":"বহেরাতলা দক্ষিণ","label":35}
+{"address":"Baligram","label":35}
+{"address":"বালীগ্রাম","label":35}
+{"address":"Ramjanpur","label":35}
+{"address":"রমজানপুর","label":35}
+{"address":"Shikarmongol","label":35}
+{"address":"শিকারমঙ্গল","label":35}
+{"address":"Ishibpur","label":35}
+{"address":"ইশিবপুর","label":35}
+{"address":"Shuktail","label":16}
+{"address":"শুকতাইল","label":16}
+{"address":"Urfi","label":16}
+{"address":"উরফি","label":16}
+{"address":"Satpar","label":16}
+{"address":"সাতপাড়","label":16}
+{"address":"Rajpat","label":16}
+{"address":"রাজপাট","label":16}
+{"address":"Nijamkandi","label":16}
+{"address":"নিজামকান্দি","label":16}
+{"address":"Sajail","label":16}
+{"address":"সাজাইল","label":16}
+{"address":"Hiron","label":16}
+{"address":"হিরণ","label":16}
+{"address":"Khandarpara","label":16}
+{"address":"খান্দারপাড়া","label":16}
+{"address":"Jalirpar","label":16}
+{"address":"জলিরপাড়","label":16}
+{"address":"Raghdi","label":16}
+{"address":"রাঘদী","label":16}
+{"address":"Mochna","label":16}
+{"address":"মোচনা","label":16}
+{"address":"Gunbaha","label":14}
+{"address":"গুনবহা","label":14}
+{"address":"Parameshwardi","label":14}
+{"address":"পরমেশ্বরদী","label":14}
+{"address":"Charjashordi","label":14}
+{"address":"চরযশোরদী","label":14}
+{"address":"Dangi","label":14}
+{"address":"ডাঙ্গী","label":14}
+{"address":"Nurullagonj","label":14}
+{"address":"নুরুল্যাগঞ্জ","label":14}
+{"address":"Gazirtek","label":14}
+{"address":"গাজীরটেক","label":14}
+{"address":"Char Harirampur","label":14}
+{"address":"চর হরিরামপুর","label":14}
+{"address":"Char Jahukanda","label":14}
+{"address":"চর ঝাউকান্দা","label":14}
+{"address":"Bagat","label":14}
+{"address":"বাগাট","label":14}
+{"address":"Bhawal","label":14}
+{"address":"ভাওয়াল","label":14}
+{"address":"Atghar","label":14}
+{"address":"আটঘর","label":14}
+{"address":"Ballabhdi","label":14}
+{"address":"বল্লভদী","label":14}
+{"address":"Panchagarh Sadar","label":51}
+{"address":"পঞ্চগড় সদর","label":51}
+{"address":"Hafizabad","label":51}
+{"address":"হাফিজাবাদ","label":51}
+{"address":"Dhakkamara","label":51}
+{"address":"ধাক্কামারা","label":51}
+{"address":"Chilahati","label":51}
+{"address":"চিলাহাটি","label":51}
+{"address":"Debiduba","label":51}
+{"address":"দেবীডুবা","label":51}
+{"address":"Banglabandha","label":51}
+{"address":"বাংলাবান্ধা","label":51}
+{"address":"Salbahan","label":51}
+{"address":"শালবাহান","label":51}
+{"address":"Kushdaha","label":13}
+{"address":"কুশদহ","label":13}
+{"address":"Shatagram","label":13}
+{"address":"শতগ্রাম","label":13}
+{"address":"Paltapur","label":13}
+{"address":"পাল্টাপুর","label":13}
+{"address":"Dior","label":13}
+{"address":"দিওড়","label":13}
+{"address":"Belaichandi","label":13}
+{"address":"বেলাইচন্ডি","label":13}
+{"address":"Monmothopur","label":13}
+{"address":"মন্মথপুর","label":13}
+{"address":"Nafanagar","label":13}
+{"address":"নাফানগর","label":13}
+{"address":"Khairbari","label":13}
+{"address":"খয়েরবাড়ী","label":13}
+{"address":"Shekpura","label":13}
+{"address":"শেখপুরা","label":13}
+{"address":"Bhabki","label":13}
+{"address":"ভাবকী","label":13}
+{"address":"Mongalpur","label":13}
+{"address":"মঙ্গলপুর","label":13}
+{"address":"Punotti","label":13}
+{"address":"পুনট্টি","label":13}
+{"address":"Cholbola","label":31}
+{"address":"চলবলা","label":31}
+{"address":"Barokhata","label":31}
+{"address":"বড়খাতা","label":31}
+{"address":"Burimari","label":31}
+{"address":"বুড়িমারী","label":31}
+{"address":"Saptibari","label":31}
+{"address":"সাপ্টিবাড়ী","label":31}
+{"address":"Jorabari","label":45}
+{"address":"জোড়াবাড়ী","label":45}
+{"address":"Domar","label":45}
+{"address":"ডোমার","label":45}
+{"address":"Harinchara","label":45}
+{"address":"হরিণচরা","label":45}
+{"address":"Dimla Sadar","label":45}
+{"address":"ডিমলা সদর","label":45}
+{"address":"Khogakharibari","label":45}
+{"address":"খগা খড়িবাড়ী","label":45}
+{"address":"Tepa Khribari","label":45}
+{"address":"টেপা খরীবাড়ী","label":45}
+{"address":"Golna","label":45}
+{"address":"গোলনা","label":45}
+{"address":"Kathali","label":45}
+{"address":"কাঠালী","label":45}
+{"address":"Chaora Bargacha","label":45}
+{"address":"চওড়া বড়গাছা","label":45}
+{"address":"Kamarpara","label":18}
+{"address":"কামারপাড়া","label":18}
+{"address":"Khodkomor","label":18}
+{"address":"খোদকোমরপুর","label":18}
+{"address":"Ballamjhar","label":18}
+{"address":"বল্লমঝাড়","label":18}
+{"address":"Mollarchar","label":18}
+{"address":"মোল্লারচর","label":18}
+{"address":"Kamarjani","label":18}
+{"address":"কামারজানি","label":18}
+{"address":"Pobnapur","label":18}
+{"address":"পবনাপুর","label":18}
+{"address":"Kamalerpara","label":18}
+{"address":"কামালেরপাড়া","label":18}
+{"address":"Katabari","label":18}
+{"address":"কাটাবাড়ী","label":18}
+{"address":"Rajahar","label":18}
+{"address":"রাজাহার","label":18}
+{"address":"Rakhalburuj","label":18}
+{"address":"রাখালবুরুজ","label":18}
+{"address":"Kamardoho","label":18}
+{"address":"কামারদহ","label":18}
+{"address":"Sorbanondo","label":18}
+{"address":"সর্বানন্দ","label":18}
+{"address":"Phulchari","label":18}
+{"address":"ফুলছড়ি","label":18}
+{"address":"Erendabari","label":18}
+{"address":"এরেন্ডাবাড়ী","label":18}
+{"address":"Fazlupur","label":18}
+{"address":"ফজলুপুর","label":18}
+{"address":"Ruhia Pashchim","label":63}
+{"address":"রুহিয়া পশ্চিম","label":63}
+{"address":"Sengaon","label":63}
+{"address":"সেনগাঁও","label":63}
+{"address":"Duosuo","label":63}
+{"address":"দুওসুও","label":63}
+{"address":"Amjankhore","label":63}
+{"address":"আমজানখোর","label":63}
+{"address":"Horidebpur","label":54}
+{"address":"হরিদেবপুর","label":54}
+{"address":"Uttam","label":54}
+{"address":"উত্তম","label":54}
+{"address":"Topodhan","label":54}
+{"address":"তপোধন","label":54}
+{"address":"Betgari","label":54}
+{"address":"বেতগাড়ী","label":54}
+{"address":"Borobil","label":54}
+{"address":"বড়বিল","label":54}
+{"address":"Kalupara","label":54}
+{"address":"কালুপাড়া","label":54}
+{"address":"Payrabond","label":54}
+{"address":"পায়রাবন্দ","label":54}
+{"address":"Kafrikhal","label":54}
+{"address":"কাফ্রিখাল","label":54}
+{"address":"Latibpur","label":54}
+{"address":"লতিবপুর","label":54}
+{"address":"Moyenpur","label":54}
+{"address":"ময়েনপুর","label":54}
+{"address":"Baluya Masimpur","label":54}
+{"address":"বালুয়া মাসিমপুর","label":54}
+{"address":"Imadpur","label":54}
+{"address":"ইমাদপুর","label":54}
+{"address":"Shanerhat","label":54}
+{"address":"শানেরহাট","label":54}
+{"address":"Haragach","label":54}
+{"address":"হারাগাছ","label":54}
+{"address":"Tepamodhupur","label":54}
+{"address":"টেপামধুপুর","label":54}
+{"address":"Itakumari","label":54}
+{"address":"ইটাকুমারী","label":54}
+{"address":"Saula","label":54}
+{"address":"ছাওলা","label":54}
+{"address":"Newyashi","label":27}
+{"address":"নেওয়াশী","label":27}
+{"address":"Kachakata","label":27}
+{"address":"কঁচাকাঁটা","label":27}
+{"address":"Pathordubi","label":27}
+{"address":"পাথরডুবি","label":27}
+{"address":"Chakirpashar","label":27}
+{"address":"চাকিরপশার","label":27}
+{"address":"Thetrai","label":27}
+{"address":"থেতরাই","label":27}
+{"address":"Dadevanga","label":27}
+{"address":"দাঁতভাঙ্গা","label":27}
+{"address":"Losmonpur","label":56}
+{"address":"লছমনপুর","label":56}
+{"address":"Chorpokhimari","label":56}
+{"address":"চর পক্ষীমারি","label":56}
+{"address":"Nonni","label":56}
+{"address":"নন্নী","label":56}
+{"address":"Kakorkandhi","label":56}
+{"address":"কাকরকান্দি","label":56}
+{"address":"Rupnarayankura","label":56}
+{"address":"রূপনারায়নকুড়া","label":56}
+{"address":"Singabaruna","label":56}
+{"address":"সিংগাবরুনা","label":56}
+{"address":"Gonopoddi","label":56}
+{"address":"গণপদ্দী","label":56}
+{"address":"Deukhola","label":33}
+{"address":"দেওখোলা","label":33}
+{"address":"Rangamatia","label":33}
+{"address":"রাঙ্গামাটিয়া","label":33}
+{"address":"Kaladaha","label":33}
+{"address":"কালাদহ","label":33}
+{"address":"Uthura","label":33}
+{"address":"উথুরা","label":33}
+{"address":"Meduari","label":33}
+{"address":"মেদুয়ারী","label":33}
+{"address":"Dhitpur","label":33}
+{"address":"ধীতপুর","label":33}
+{"address":"Bhaluka","label":33}
+{"address":"ভালুকা","label":33}
+{"address":"Basati","label":33}
+{"address":"বাশাটি","label":33}
+{"address":"Mankon","label":33}
+{"address":"মানকোন","label":33}
+{"address":"Bororchar","label":33}
+{"address":"বোররচর","label":33}
+{"address":"Aqua","label":33}
+{"address":"আকুয়া","label":33}
+{"address":"Khagdohor","label":33}
+{"address":"খাগডহর","label":33}
+{"address":"Char Ishwardia","label":33}
+{"address":"চর ঈশ্বরদিয়া","label":33}
+{"address":"Porakandulia","label":33}
+{"address":"পোড়াকান্দুলিয়া","label":33}
+{"address":"Singheshwar","label":33}
+{"address":"সিংহেশ্বর","label":33}
+{"address":"Baola","label":33}
+{"address":"বওলা","label":33}
+{"address":"Balikha","label":33}
+{"address":"বালিখা","label":33}
+{"address":"Rupasi","label":33}
+{"address":"রূপসী","label":33}
+{"address":"Kaichapur","label":33}
+{"address":"কৈচাপুর","label":33}
+{"address":"Maoha","label":33}
+{"address":"মাওহা","label":33}
+{"address":"Douhakhola","label":33}
+{"address":"ডৌহাখলা","label":33}
+{"address":"Bhangnamari","label":33}
+{"address":"ভাংনামারী","label":33}
+{"address":"Charalgi","label":33}
+{"address":"চরআলগী","label":33}
+{"address":"Usthi","label":33}
+{"address":"উস্থি","label":33}
+{"address":"Tangabo","label":33}
+{"address":"টাংগাব","label":33}
+{"address":"Jatia","label":33}
+{"address":"জাটিয়া","label":33}
+{"address":"Tarundia","label":33}
+{"address":"তারুন্দিয়া","label":33}
+{"address":"Gangail","label":33}
+{"address":"গাংগাইল","label":33}
+{"address":"Achargaon","label":33}
+{"address":"আচারগাঁও","label":33}
+{"address":"Jahangirpur","label":33}
+{"address":"জাহাঙ্গীরপুর","label":33}
+{"address":"Narundi","label":20}
+{"address":"নরুন্দী","label":20}
+{"address":"Durmot","label":20}
+{"address":"দুরমুট","label":20}
+{"address":"Chargualini","label":20}
+{"address":"চরগোয়ালীনি","label":20}
+{"address":"Pogaldigha","label":20}
+{"address":"পোগলদিঘা","label":20}
+{"address":"Bhatara","label":20}
+{"address":"ভাটারা","label":20}
+{"address":"Gunaritala","label":20}
+{"address":"গুনারীতলা","label":20}
+{"address":"Jorekhali","label":20}
+{"address":"জোড়খালী","label":20}
+{"address":"Battajore","label":20}
+{"address":"বাট্রাজোড়","label":20}
+{"address":"Kullagora","label":40}
+{"address":"কুল্লাগড়া","label":40}
+{"address":"Chandigarh","label":40}
+{"address":"চণ্ডিগড়","label":40}
+{"address":"Chirang","label":40}
+{"address":"চিরাং","label":40}
+{"address":"Paikura","label":40}
+{"address":"পাইকুড়া","label":40}
+{"address":"Teosree","label":40}
+{"address":"তিয়শ্রী","label":40}
+{"address":"Gobindasree","label":40}
+{"address":"গেবিন্দশ্রী","label":40}
+{"address":"Bishkakuni","label":40}
+{"address":"বিশকাকুনী","label":40}
+{"address":"Hogla","label":40}
+{"address":"হোগলা","label":40}
+{"address":"Gohalakanda","label":40}
+{"address":"গোহালাকান্দা","label":40}
+{"address":"Purbadhala","label":40}
+{"address":"পূর্বধলা","label":40}
+{"address":"Mougati","label":40}
+{"address":"মৌগাতি","label":40}

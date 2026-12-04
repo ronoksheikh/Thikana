@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thikana browser demo</title>
+<style>body{font:16px system-ui;max-width:680px;margin:3rem auto;padding:0 1rem;line-height:1.5}textarea{width:100%;box-sizing:border-box;font:inherit;padding:.75rem}button{font:inherit;padding:.6rem 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f4f6;padding:1rem}small{color:#555}</style></head>
+<body><h1>Thikana browser demo</h1><p>This experimental model can make confident mistakes. Do not use it to route deliveries.</p><label for="address">Address</label><textarea id="address" rows="3">boalia rajshai</textarea><p><button id="detect" disabled>Detect district</button> <small id="state">Loading model…</small></p><pre id="result" aria-live="polite"></pre>
+<script type="module">
+import init, { initModel, detectCity } from '/pkg/thikana_wasm.js';
+const state = document.querySelector('#state'); const result = document.querySelector('#result'); const button = document.querySelector('#detect');
+try {
+  await init('/pkg/thikana_wasm_bg.wasm');
+  const response = await fetch('/model.bin'); if (!response.ok) throw new Error('Could not load model');
+  initModel(new Uint8Array(await response.arrayBuffer()));
+  state.textContent = 'Ready — inference runs in this browser'; button.disabled = false;
+  button.addEventListener('click', () => { try { result.textContent = JSON.stringify(detectCity(document.querySelector('#address').value), null, 2); } catch (e) { result.textContent = String(e); } });
+} catch(e) { state.textContent = `Initialization failed: ${e}`; }
+</script></body></html>

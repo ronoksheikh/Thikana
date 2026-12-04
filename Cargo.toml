@@ -1,0 +1,11 @@
+[workspace]
+members = ["crates/core", "crates/thikana", "crates/wasm"]
+resolver = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[patch.crates-io]
+icu_normalizer = { path = "vendor/icu_normalizer" }

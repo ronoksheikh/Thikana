@@ -1,0 +1,3 @@
+# Model format version 1
+
+All numeric fields are little endian. Files consist of `THIKANA1` (8 bytes), format version `u32` (1), JSON metadata length `u32`, precision byte (0 FP32, 1 INT8), UTF-8 JSON `Config`, embedding data, 65 × dimensions FP32 classifier weights in class-major order, 65 FP32 biases, and CRC-32 of all preceding bytes as `u32`. INT8 embeddings are bucket-major signed bytes followed by one FP32 scale per bucket. FP32 embeddings are bucket-major floats. Zero rows have zero scale. The loader checks the header, version, checksum, lengths, bounds, and finite numeric values. CRC-32 detects accidental corruption, not malicious tampering. The last class is Unknown; the first 64 metadata entries supply IDs and names.

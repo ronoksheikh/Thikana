@@ -1,0 +1,3 @@
+name = "thikana-example"
+main = "worker.js"
+compatibility_date = "2026-04-12"

@@ -1,0 +1,5 @@
+# Geographic source snapshot
+
+These files are from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode), repository commit `c4b950b5cd2a65d42d75b12f7fad459e12777df6` (2026-11-12), accessed 2026-12-04. They are covered by the accompanying upstream MIT LICENSE. Upstream record IDs are retained in the source files. The repository describes a geographic dataset; it is not an authoritative government source, and its records have not been independently verified. Some records may contain errors or outdated names.
+
+`prepare` maps source districts by English name into `data/districts.json`, including an explicit mapping for Chapainawabganj. Source upazilas and unions are associated with their source parent district. Standalone aliases that occur in multiple districts are used as Unknown examples rather than labeled as a single district. The split hashes English locality names before generating examples; this is a partial grouping strategy and does not ensure independence of Bengali aliases, overlapping district names, hierarchical neighbors, or spelling families.

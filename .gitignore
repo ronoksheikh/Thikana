@@ -1,0 +1,7 @@
+/target/
+/data/*.jsonl
+/data/private/
+*.log
+/examples/cloudflare/pkg/
+/examples/cloudflare/model.bin
+/examples/cloudflare/.wrangler/

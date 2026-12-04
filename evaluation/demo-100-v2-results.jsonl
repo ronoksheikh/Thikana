@@ -1,0 +1,100 @@
+{"case":1,"address":"Bandarban","expected":"Bandarban","actual":"Bandarban","confidence":1,"correct":true}
+{"case":2,"address":"বরগুনা","expected":"Barguna","actual":"Barguna","confidence":1,"correct":true}
+{"case":3,"address":"Bogura","expected":"Bogura","actual":"Bogura","confidence":0.99994683,"correct":true}
+{"case":4,"address":"ব্রাহ্মণবাড়িয়া","expected":"Brahmanbaria","actual":"Brahmanbaria","confidence":1,"correct":true}
+{"case":5,"address":"Bagerhat","expected":"Bagerhat","actual":"Bagerhat","confidence":1,"correct":true}
+{"case":6,"address":"বরিশাল","expected":"Barishal","actual":"Barishal","confidence":0.9922387,"correct":true}
+{"case":7,"address":"Bhola","expected":"Bhola","actual":"Bhola","confidence":1,"correct":true}
+{"case":8,"address":"কুমিল্লা","expected":"Cumilla","actual":"Cumilla","confidence":1,"correct":true}
+{"case":9,"address":"Chandpur","expected":"Chandpur","actual":"Chandpur","confidence":1,"correct":true}
+{"case":10,"address":"চট্টগ্রাম","expected":"Chattogram","actual":"Chattogram","confidence":1,"correct":true}
+{"case":11,"address":"Cox's Bazar","expected":"Cox's Bazar","actual":"Cox's Bazar","confidence":1,"correct":true}
+{"case":12,"address":"চুয়াডাঙ্গা","expected":"Chuadanga","actual":"Chuadanga","confidence":1,"correct":true}
+{"case":13,"address":"Dhaka","expected":"Dhaka","actual":"Dhaka","confidence":1,"correct":true}
+{"case":14,"address":"দিনাজপুর","expected":"Dinajpur","actual":"Dinajpur","confidence":1,"correct":true}
+{"case":15,"address":"Faridpur","expected":"Faridpur","actual":"Faridpur","confidence":1,"correct":true}
+{"case":16,"address":"ফেনী","expected":"Feni","actual":"Feni","confidence":1,"correct":true}
+{"case":17,"address":"Gopalganj","expected":"Gopalganj","actual":"Gopalganj","confidence":1,"correct":true}
+{"case":18,"address":"গাজীপুর","expected":"Gazipur","actual":"Gazipur","confidence":1,"correct":true}
+{"case":19,"address":"Gaibandha","expected":"Gaibandha","actual":"Gaibandha","confidence":1,"correct":true}
+{"case":20,"address":"হবিগঞ্জ","expected":"Habiganj","actual":"Habiganj","confidence":1,"correct":true}
+{"case":21,"address":"Jamalpur","expected":"Jamalpur","actual":"Jamalpur","confidence":1,"correct":true}
+{"case":22,"address":"যশোর","expected":"Jashore","actual":"Jashore","confidence":1,"correct":true}
+{"case":23,"address":"Jhenaidah","expected":"Jhenaidah","actual":"Jhenaidah","confidence":1,"correct":true}
+{"case":24,"address":"জয়পুরহাট","expected":"Joypurhat","actual":"Joypurhat","confidence":1,"correct":true}
+{"case":25,"address":"Jhalokati","expected":"Jhalokati","actual":"Jhalokati","confidence":1,"correct":true}
+{"case":26,"address":"কিশোরগঞ্জ","expected":"Kishoreganj","actual":"Kishoreganj","confidence":0.9945503,"correct":true}
+{"case":27,"address":"Khulna","expected":"Khulna","actual":"Khulna","confidence":1,"correct":true}
+{"case":28,"address":"কুড়িগ্রাম","expected":"Kurigram","actual":"Kurigram","confidence":1,"correct":true}
+{"case":29,"address":"Khagrachhari","expected":"Khagrachhari","actual":"Khagrachhari","confidence":1,"correct":true}
+{"case":30,"address":"কুষ্টিয়া","expected":"Kushtia","actual":"Kushtia","confidence":0.99793315,"correct":true}
+{"case":31,"address":"Lakshmipur","expected":"Lakshmipur","actual":"Lakshmipur","confidence":1,"correct":true}
+{"case":32,"address":"লালমনিরহাট","expected":"Lalmonirhat","actual":"Lalmonirhat","confidence":1,"correct":true}
+{"case":33,"address":"Manikganj","expected":"Manikganj","actual":"Manikganj","confidence":1,"correct":true}
+{"case":34,"address":"ময়মনসিংহ","expected":"Mymensingh","actual":"Mymensingh","confidence":1,"correct":true}
+{"case":35,"address":"Munshiganj","expected":"Munshiganj","actual":"Munshiganj","confidence":0.9999944,"correct":true}
+{"case":36,"address":"মাদারীপুর","expected":"Madaripur","actual":"Madaripur","confidence":1,"correct":true}
+{"case":37,"address":"Magura","expected":"Magura","actual":"Magura","confidence":1,"correct":true}
+{"case":38,"address":"মৌলভীবাজার","expected":"Moulvibazar","actual":"Moulvibazar","confidence":1,"correct":true}
+{"case":39,"address":"Meherpur","expected":"Meherpur","actual":"Meherpur","confidence":1,"correct":true}
+{"case":40,"address":"নারায়ণগঞ্জ","expected":"Narayanganj","actual":"Narayanganj","confidence":1,"correct":true}
+{"case":41,"address":"Netrakona","expected":"Netrakona","actual":"Netrakona","confidence":1,"correct":true}
+{"case":42,"address":"নরসিংদী","expected":"Narsingdi","actual":"Narsingdi","confidence":1,"correct":true}
+{"case":43,"address":"Narail","expected":"Narail","actual":"Narail","confidence":0.9998809,"correct":true}
+{"case":44,"address":"নাটোর","expected":"Natore","actual":"Natore","confidence":1,"correct":true}
+{"case":45,"address":"Nawabganj","expected":"Nawabganj","actual":"Nawabganj","confidence":1,"correct":true}
+{"case":46,"address":"নীলফামারী","expected":"Nilphamari","actual":"Nilphamari","confidence":1,"correct":true}
+{"case":47,"address":"Noakhali","expected":"Noakhali","actual":"Noakhali","confidence":1,"correct":true}
+{"case":48,"address":"নওগাঁ","expected":"Naogaon","actual":"Naogaon","confidence":1,"correct":true}
+{"case":49,"address":"Pabna","expected":"Pabna","actual":"Pabna","confidence":1,"correct":true}
+{"case":50,"address":"পিরোজপুর","expected":"Pirojpur","actual":"Pirojpur","confidence":1,"correct":true}
+{"case":51,"address":"Patuakhali","expected":"Patuakhali","actual":"Patuakhali","confidence":1,"correct":true}
+{"case":52,"address":"পঞ্চগড়","expected":"Panchagarh","actual":"Panchagarh","confidence":1,"correct":true}
+{"case":53,"address":"Rajbari","expected":"Rajbari","actual":"Rajbari","confidence":1,"correct":true}
+{"case":54,"address":"রাজশাহী","expected":"Rajshahi","actual":"Rajshahi","confidence":1,"correct":true}
+{"case":55,"address":"Rangpur","expected":"Rangpur","actual":"Rangpur","confidence":1,"correct":true}
+{"case":56,"address":"রাঙ্গামাটি","expected":"Rangamati","actual":"Rangamati","confidence":1,"correct":true}
+{"case":57,"address":"Sherpur","expected":"Sherpur","actual":"Sherpur","confidence":1,"correct":true}
+{"case":58,"address":"সাতক্ষীরা","expected":"Satkhira","actual":"Satkhira","confidence":1,"correct":true}
+{"case":59,"address":"Sirajganj","expected":"Sirajganj","actual":"Sirajganj","confidence":1,"correct":true}
+{"case":60,"address":"সিলেট","expected":"Sylhet","actual":"Sylhet","confidence":1,"correct":true}
+{"case":61,"address":"Sunamganj","expected":"Sunamganj","actual":"Sunamganj","confidence":1,"correct":true}
+{"case":62,"address":"শরীয়তপুর","expected":"Shariatpur","actual":"Shariatpur","confidence":1,"correct":true}
+{"case":63,"address":"Tangail","expected":"Tangail","actual":"Tangail","confidence":1,"correct":true}
+{"case":64,"address":"ঠাকুরগাঁও","expected":"Thakurgaon","actual":"Thakurgaon","confidence":1,"correct":true}
+{"case":65,"address":"rajshi bangladesjh","expected":"Rajshahi","actual":"Rajshahi","confidence":1,"correct":true}
+{"case":66,"address":"রাজসাহি","expected":"Rajshahi","actual":"Rangamati","confidence":0.9984175,"correct":false}
+{"case":67,"address":"boalia rajshai","expected":"Rajshahi","actual":"Rajshahi","confidence":0.9999918,"correct":true}
+{"case":68,"address":"mirpur dhka","expected":"Dhaka","actual":"Unknown","confidence":0.6586526,"correct":false}
+{"case":69,"address":"চট্রগ্রাম","expected":"Chattogram","actual":"Chattogram","confidence":0.99999964,"correct":true}
+{"case":70,"address":"sylht","expected":"Sylhet","actual":"Sylhet","confidence":1,"correct":true}
+{"case":71,"address":"dhakaa","expected":"Dhaka","actual":"Dhaka","confidence":1,"correct":true}
+{"case":72,"address":"rajshahi bangladesh","expected":"Rajshahi","actual":"Rajshahi","confidence":0.999998,"correct":true}
+{"case":73,"address":"চট্রগ্রাম বাংলাদেশ","expected":"Chattogram","actual":"Chattogram","confidence":0.9981927,"correct":true}
+{"case":74,"address":"khulnaa","expected":"Khulna","actual":"Khulna","confidence":1,"correct":true}
+{"case":75,"address":"rangpur banglades","expected":"Rangpur","actual":"Rangpur","confidence":1,"correct":true}
+{"case":76,"address":"bogura bd","expected":"Bogura","actual":"Bogura","confidence":0.9999881,"correct":true}
+{"case":77,"address":"comilla","expected":"Cumilla","actual":"Cumilla","confidence":1,"correct":true}
+{"case":78,"address":"jessore","expected":"Jashore","actual":"Jashore","confidence":1,"correct":true}
+{"case":79,"address":"barisal","expected":"Barishal","actual":"Barishal","confidence":0.9937295,"correct":true}
+{"case":80,"address":"chittagong","expected":"Chattogram","actual":"Chattogram","confidence":1,"correct":true}
+{"case":81,"address":"house 15 road 2","expected":"Unknown","actual":"Unknown","confidence":0.9464713,"correct":true}
+{"case":82,"address":"01700000000","expected":"Unknown","actual":"Unknown","confidence":0.9999988,"correct":true}
+{"case":83,"address":"road 5 house 10","expected":"Unknown","actual":"Unknown","confidence":0.9479728,"correct":true}
+{"case":84,"address":"london uk","expected":"Unknown","actual":"Unknown","confidence":0.9999976,"correct":true}
+{"case":85,"address":"new york usa","expected":"Unknown","actual":"Unknown","confidence":0.99999547,"correct":true}
+{"case":86,"address":"12345678","expected":"Unknown","actual":"Sylhet","confidence":0.9357544,"correct":false}
+{"case":87,"address":"house 7 block b","expected":"Unknown","actual":"Unknown","confidence":0.67854875,"correct":true}
+{"case":88,"address":"unknown location","expected":"Unknown","actual":"Unknown","confidence":0.9999939,"correct":true}
+{"case":89,"address":"parcel order","expected":"Unknown","actual":"Unknown","confidence":0.99999535,"correct":true}
+{"case":90,"address":"sadar","expected":"Unknown","actual":"Unknown","confidence":0.99741346,"correct":true}
+{"case":91,"address":"kotwali","expected":"Unknown","actual":"Unknown","confidence":0.99989617,"correct":true}
+{"case":92,"address":"bangladesh","expected":"Unknown","actual":"Unknown","confidence":0.911868,"correct":true}
+{"case":93,"address":"road 12","expected":"Unknown","actual":"Unknown","confidence":0.99993575,"correct":true}
+{"case":94,"address":"village","expected":"Unknown","actual":"Unknown","confidence":0.9999932,"correct":true}
+{"case":95,"address":"house 42","expected":"Unknown","actual":"Unknown","confidence":0.7884029,"correct":true}
+{"case":96,"address":"flat 4 floor 3","expected":"Unknown","actual":"Unknown","confidence":0.9999988,"correct":true}
+{"case":97,"address":"building 15","expected":"Unknown","actual":"Unknown","confidence":0.7429759,"correct":true}
+{"case":98,"address":"avenue 10 road 6","expected":"Unknown","actual":"Unknown","confidence":0.75768125,"correct":true}
+{"case":99,"address":"dhaka sylhet","expected":"Unknown","actual":"Unknown","confidence":0.99997056,"correct":true}
+{"case":100,"address":"rajshahi khulna","expected":"Unknown","actual":"Unknown","confidence":1,"correct":true}
