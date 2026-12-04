@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},
     fs::File,
-    io::{BufWriter, Write},
+    io::{BufRead, BufReader, BufWriter, Write},
 };
 use thikana_core::normalize;
 #[derive(Deserialize)]
@@ -141,6 +141,49 @@ fn main() {
             });
         }
     }
+    // The second source shares some ancestry with the first. Preserve the old
+    // held-out examples and prevent their exact names from entering training.
+    let protected: HashSet<String> =
+        BufReader::new(File::open("evaluation/geo-v1-unseen.jsonl").unwrap())
+            .lines()
+            .map(|line| {
+                let v: serde_json::Value = serde_json::from_str(&line.unwrap()).unwrap();
+                norm(v["address"].as_str().unwrap())
+            })
+            .collect();
+    let extra: serde_json::Value =
+        serde_json::from_reader(File::open("data/source/hedaet-places.json").unwrap()).unwrap();
+    for item in extra["records"].as_array().unwrap() {
+        let Some(label) = ds.iter().position(|d| d.0 == val(item, "code")) else {
+            continue;
+        };
+        let mut names = vec![val(item, "name").to_string(), val(item, "bn").to_string()];
+        if let Some(aliases) = item["aliases"].as_array() {
+            names.extend(
+                aliases
+                    .iter()
+                    .filter_map(|a| a.as_str().map(str::to_string)),
+            );
+        }
+        if let Some(postal) = item["postal"].as_str() {
+            if postal.len() == 4 && postal.bytes().all(|b| b.is_ascii_digit()) {
+                names.push(postal.to_string());
+            }
+        }
+        for name in names {
+            let key = norm(&name);
+            if key.chars().count() < 3 {
+                continue;
+            }
+            let heldout = protected.contains(&key) || hash(&key) % 10 < 2;
+            places.push(Place {
+                name: name.clone(),
+                bn: name,
+                label,
+                heldout,
+            });
+        }
+    }
     // Mark a spelling ambiguous if it is associated with more than one district.
     let mut owners: HashMap<String, HashSet<usize>> = HashMap::new();
     for p in &places {
@@ -156,12 +199,13 @@ fn main() {
         .iter()
         .flat_map(|(_, en, bn)| [norm(en), norm(bn)])
         .collect();
-    for p in places {
+    for mut p in places {
+        p.heldout |= protected.contains(&norm(&p.name)) || protected.contains(&norm(&p.bn));
         let en_ok = owners[&norm(&p.name)].len() == 1;
         let bn_ok = owners[&norm(&p.bn)].len() == 1;
         for (name, ok) in [(&p.name, en_ok), (&p.bn, bn_ok)] {
             let normalized = norm(name);
-            if !ok && !district_names.contains(&normalized) {
+            if !ok && !district_names.contains(&normalized) && !protected.contains(&normalized) {
                 if hash(&normalized) % 10 < 2 {
                     ambiguous_test.push(name.clone());
                 } else {
@@ -193,11 +237,12 @@ fn main() {
     assert!(train.iter().all(|x| !x.is_empty()));
     let mut rng = ChaCha8Rng::seed_from_u64(20261204);
     let mut out = BufWriter::new(File::create("data/geo-train.jsonl").unwrap());
-    for i in 0usize..2_000_000 {
+    let mut i = 0usize;
+    while i < 3_000_000 {
         let unknown = i % 10 < 2;
         let label = (i / 10 * 8 + (i % 10).saturating_sub(2)) % 64;
         let e = if unknown {
-            let s = match rng.gen_range(0..7) {
+            let s = match rng.gen_range(0..9) {
                 0 => ambiguous.choose(&mut rng).unwrap().clone(),
                 1 => format!(
                     "house {} road {}",
@@ -225,6 +270,10 @@ fn main() {
                     rng.gen_range(1..100),
                     rng.gen_range(1..30)
                 ),
+                6 => (0..rng.gen_range(7..12))
+                    .map(|_| char::from(b'0' + rng.gen_range(0..10)))
+                    .collect(),
+                7 => format!("{} {}", random_word(&mut rng), random_word(&mut rng)),
                 _ => ["sadar", "kotwali", "road 5", "village", "bangladesh"]
                     .choose(&mut rng)
                     .unwrap()
@@ -277,8 +326,13 @@ fn main() {
             };
             Example { address, label }
         };
+        // Mutations or generic negatives can accidentally produce a held-out string.
+        if protected.contains(&norm(&e.address)) {
+            continue;
+        }
         serde_json::to_writer(&mut out, &e).unwrap();
         out.write_all(b"\n").unwrap();
+        i += 1;
     }
     out.flush().unwrap();
     // These checks are intentionally locality-only, with no district name in the input.

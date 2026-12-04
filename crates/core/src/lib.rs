@@ -1,4 +1,5 @@
 //! Shared deterministic Unicode feature extraction and immutable inference.
+mod evidence;
 use icu_normalizer::ComposingNormalizerBorrowed;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -53,6 +54,23 @@ impl Config {
         {
             return Err(Error::InvalidModel("invalid configuration"));
         }
+        let mut ids = 0u64;
+        for district in &self.districts {
+            let n = district
+                .id
+                .strip_prefix("BD-")
+                .and_then(|n| n.parse::<u32>().ok())
+                .filter(|n| (1..=64).contains(n))
+                .ok_or(Error::InvalidModel("invalid district ID"))?;
+            if district.id != format!("BD-{n:02}") {
+                return Err(Error::InvalidModel("noncanonical district ID"));
+            }
+            let bit = 1u64 << (n - 1);
+            if ids & bit != 0 {
+                return Err(Error::InvalidModel("duplicate district ID"));
+            }
+            ids |= bit;
+        }
         Ok(())
     }
 }
@@ -83,17 +101,30 @@ pub struct Candidate {
     pub district_id: String,
     pub probability: f32,
 }
+/// An explicitly mentioned district, identified by the geographic evidence index.
+#[derive(Debug, Clone, Serialize)]
+pub struct DistrictMention {
+    pub district: String,
+    pub district_bn: String,
+    pub district_id: String,
+    pub matched_text: String,
+    pub match_type: &'static str,
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct Prediction {
     pub district: Option<String>,
     pub district_bn: Option<String>,
     pub district_id: Option<String>,
     pub confidence: f32,
+    /// Raw highest softmax output; it is not calibrated as a correctness probability.
+    pub model_confidence: f32,
     pub margin: f32,
     pub unknown_probability: f32,
     pub status: &'static str,
     pub model_version: String,
     pub candidates: Vec<Candidate>,
+    pub districts: Vec<DistrictMention>,
+    pub reason: &'static str,
 }
 
 /// NFC, case folding by Unicode lowercase, Bengali digits, and punctuation separation.
@@ -274,8 +305,69 @@ impl Thikana {
         }
         let p = s.probabilities[first];
         let margin = p - s.probabilities[second];
-        let accepted =
-            first < 64 && p >= self.config.min_probability && margin >= self.config.min_margin;
+        let evidence = evidence::analyze(&s.normalized);
+        let districts: Vec<DistrictMention> = evidence
+            .mentions
+            .iter()
+            .filter_map(|mention| {
+                let id = format!("BD-{:02}", mention.mask.trailing_zeros() + 1);
+                self.config
+                    .districts
+                    .iter()
+                    .find(|d| d.id == id)
+                    .map(|d| DistrictMention {
+                        district: d.name.clone(),
+                        district_bn: d.name_bn.clone(),
+                        district_id: d.id.clone(),
+                        matched_text: mention.text.to_string(),
+                        match_type: if mention.approximate {
+                            "approximate"
+                        } else {
+                            "exact"
+                        },
+                    })
+            })
+            .collect();
+        let model_bit = if first < 64 {
+            self.config.districts[first]
+                .id
+                .strip_prefix("BD-")
+                .and_then(|n| n.parse::<u32>().ok())
+                .filter(|&n| (1..=64).contains(&n))
+                .map(|n| 1u64 << (n - 1))
+        } else {
+            None
+        };
+        let evidence_ok = matches!((evidence.mask, model_bit), (Some(mask), Some(bit)) if mask.count_ones() == 1 && mask == bit);
+        let multiple = districts.len() > 1;
+        let accepted = !multiple
+            && !evidence.disputed
+            && !evidence.foreign
+            && evidence_ok
+            && first < 64
+            && p >= self.config.min_probability
+            && margin >= self.config.min_margin;
+        let reason = if multiple {
+            "multiple_district_mentions"
+        } else if evidence.foreign {
+            "foreign_country_evidence"
+        } else if evidence.disputed {
+            "disputed_postal_evidence"
+        } else if evidence.mask.is_none() {
+            "no_geographic_evidence"
+        } else if evidence.mask == Some(0) {
+            "conflicting_geographic_evidence"
+        } else if evidence.mask.is_some_and(|m| m.count_ones() > 1) {
+            "ambiguous_geographic_evidence"
+        } else if first == 64 {
+            "model_unknown"
+        } else if !evidence_ok {
+            "model_evidence_disagreement"
+        } else if p < self.config.min_probability || margin < self.config.min_margin {
+            "low_model_confidence"
+        } else {
+            "matched"
+        };
         let district = if accepted {
             Some(&self.config.districts[first])
         } else {
@@ -308,12 +400,21 @@ impl Thikana {
             district: district.map(|d| d.name.clone()),
             district_bn: district.map(|d| d.name_bn.clone()),
             district_id: district.map(|d| d.id.clone()),
-            confidence: p,
+            confidence: if accepted { p } else { 0.0 },
+            model_confidence: p,
             margin,
             unknown_probability: s.probabilities[64],
-            status: if accepted { "matched" } else { "unknown" },
+            status: if multiple {
+                "multiple"
+            } else if accepted {
+                "matched"
+            } else {
+                "unknown"
+            },
             model_version: self.config.model_version.clone(),
             candidates,
+            districts,
+            reason,
         })
     }
     pub fn quantize(&self) -> Result<Self, Error> {
@@ -429,6 +530,7 @@ impl Thikana {
             bias,
         };
         m.validate()?;
+        evidence::warm();
         Ok(m)
     }
 }
@@ -461,7 +563,7 @@ mod model_tests {
                 model_version: "test".into(),
                 districts: (0..64)
                     .map(|i| District {
-                        id: i.to_string(),
+                        id: format!("BD-{:02}", i + 1),
                         name: i.to_string(),
                         name_bn: i.to_string(),
                     })
@@ -497,6 +599,14 @@ mod model_tests {
         assert!(Thikana::from_bytes(&q.to_bytes().unwrap()).is_ok());
     }
     #[test]
+    fn rejects_duplicate_and_noncanonical_district_ids() {
+        let mut m = model();
+        m.config.districts[1].id = m.config.districts[0].id.clone();
+        assert!(m.validate().is_err());
+        m.config.districts[1].id = "BD-2".into();
+        assert!(m.validate().is_err());
+    }
+    #[test]
     fn empty_and_bounds() {
         let m = model();
         assert_eq!(m.predict("!!!").unwrap().status, "unknown");
@@ -521,10 +631,57 @@ mod model_tests {
         m.config.min_margin = 0.0;
         let a = m.predict("abc").unwrap();
         let b = m.predict_top_k("abc", 3).unwrap();
-        assert_eq!(a.district_id.as_deref(), Some("0"));
+        assert_eq!(a.district_id, None);
         assert_eq!(a.district_id, b.district_id);
-        assert_eq!(b.candidates[0].district_id, "0");
-        assert_eq!(b.candidates[1].district_id, "1");
+        assert_eq!(b.candidates[0].district_id, "BD-01");
+        assert_eq!(b.candidates[1].district_id, "BD-02");
+    }
+    #[test]
+    fn ordered_districts_and_unsupported_addresses() {
+        let m = Thikana::from_bytes(include_bytes!("../../../models/Thikana-Base.int8")).unwrap();
+        let p = m.predict("dhka rajshahi").unwrap();
+        assert_eq!(p.status, "multiple");
+        assert!(p.district.is_none());
+        assert_eq!(
+            p.districts
+                .iter()
+                .map(|d| d.district.as_str())
+                .collect::<Vec<_>>(),
+            ["Dhaka", "Rajshahi"]
+        );
+        let p = m.predict("12345678").unwrap();
+        assert_eq!(p.status, "unknown");
+        assert_eq!(p.confidence, 0.0);
+        assert_eq!(p.reason, "no_geographic_evidence");
+        assert_eq!(m.predict("dhaka dhaka").unwrap().districts.len(), 1);
+        assert_eq!(m.predict("house 15 road 2").unwrap().status, "unknown");
+        for (input, expected) in [
+            ("rajshahi dhaka", ["Rajshahi", "Dhaka"]),
+            ("ঢাকা রাজশাহী", ["Dhaka", "Rajshahi"]),
+            ("Sylhet, Chattogram", ["Sylhet", "Chattogram"]),
+        ] {
+            let p = m.predict(input).unwrap();
+            assert_eq!(p.status, "multiple");
+            assert_eq!(
+                p.districts
+                    .iter()
+                    .map(|d| d.district.as_str())
+                    .collect::<Vec<_>>(),
+                expected
+            );
+        }
+        assert_eq!(m.predict("unicorn moon planet").unwrap().status, "unknown");
+        let foreign = m.predict("rome italy 583").unwrap();
+        assert_eq!(foreign.status, "unknown");
+        assert_eq!(foreign.reason, "foreign_country_evidence");
+        let disputed = m.predict("Bakshigonj 2140").unwrap();
+        assert_eq!(disputed.status, "unknown");
+        assert_eq!(disputed.reason, "disputed_postal_evidence");
+        assert_eq!(m.predict("Dhobaura 2416").unwrap().status, "unknown");
+        assert_eq!(
+            m.predict(&"x".repeat(MAX_INPUT_BYTES)).unwrap().status,
+            "unknown"
+        );
     }
     #[test]
     fn feature_hash_is_stable() {

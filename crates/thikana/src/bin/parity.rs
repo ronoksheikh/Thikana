@@ -36,7 +36,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         };
         a_correct += usize::from(pa.district_id.as_deref() == expected);
         b_correct += usize::from(pb.district_id.as_deref() == expected);
-        disagreement += usize::from(pa.district_id != pb.district_id);
+        disagreement += usize::from(
+            pa.status != pb.status
+                || pa.district_id != pb.district_id
+                || pa
+                    .districts
+                    .iter()
+                    .map(|d| &d.district_id)
+                    .ne(pb.districts.iter().map(|d| &d.district_id)),
+        );
         for (x, y) in sa.probabilities.iter().zip(&sb.probabilities) {
             max_delta = max_delta.max((x - y).abs());
         }

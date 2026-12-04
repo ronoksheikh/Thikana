@@ -86,7 +86,7 @@ These names describe size, not a production quality guarantee. Each model has ac
 
 ## Benchmarks
 
-Measured on the **MacBook Air with Apple M4 and 16 GB RAM**, using a release build and single-threaded native inference. Each throughput measurement processed **1,000,000 addresses** in a warm loop, cycling over four short English/Bengali/mixed/unknown examples. Model loading and the separate per-request latency loop are excluded from the one-million-address time. P95 was measured in that separate loop.
+Measured on the **MacBook Air with Apple M4 and 16 GB RAM**, using a release build and single-threaded native inference. These historical v0.1.0 measurements were taken before the geographic evidence guard was added. Each throughput measurement processed **1,000,000 addresses** in a warm loop, cycling over four short English/Bengali/mixed/unknown examples. Model loading and the separate per-request latency loop are excluded from the one-million-address time. P95 was measured in that separate loop.
 
 | INT8 model | Time for 1 million addresses | Throughput | Warm P95 |
 | --- | ---: | ---: | ---: |
@@ -96,7 +96,7 @@ Measured on the **MacBook Air with Apple M4 and 16 GB RAM**, using a release bui
 
 These are local microbenchmark measurements on short, repeated inputs, not API, network, disk, sustained service, or Cloudflare Worker throughput. Longer addresses and different hardware can be slower. They do not measure accuracy.
 
-Re-run on your machine:
+Measure the current, guarded implementation on your machine (results will differ from the historical table):
 
 ```bash
 ./target/release/thikana benchmark --model models/Thikana-Base.int8 --iterations 1000000
@@ -171,13 +171,13 @@ Open `http://127.0.0.1:8788` for the browser demo. It fetches the WASM and model
 ## Training and evaluation
 
 ```bash
-# Generates two million examples from data/source/ using the fixed generator seed
+# Generates three million examples from data/source/ using the fixed generator seed
 cargo run --release --locked --bin prepare
 
 # Train from random initialization; keep outputs separate from shipped files
 cargo run --release --locked --bin thikana -- train \
   --input data/geo-train.jsonl --output models/local.f32 \
-  --epochs 20 --seed 4242 --dimensions 48 --model-version 0.1.0-base
+  --epochs 20 --seed 4242 --dimensions 48 --model-version 0.2.0-experimental
 cargo run --release --locked --bin thikana -- quantize \
   --input models/local.f32 --output models/local.int8
 cargo run --release --locked --bin thikana -- evaluate \
@@ -194,3 +194,33 @@ Thikana is open source and built for community contribution. Geographic source v
 Please never commit real customer addresses, phone numbers, or other personal data. Open an issue or pull request at [github.com/ronoksheikh/Thikana](https://github.com/ronoksheikh/Thikana).
 
 Created by **Ronok Sheikh** · [MIT License](LICENSE)
+
+## Multiple district mentions and evidence checks
+
+The current development inference code can report distinct district mentions in their input order:
+
+```bash
+curl -s http://127.0.0.1:8080/v1/detect \
+  -H 'Content-Type: application/json' \
+  -d '{"address":"dhka rajshahi"}'
+```
+
+The response has `"status": "multiple"`, `"district": null`, and a `districts` array whose first two entries are Dhaka and Rajshahi. Each entry includes the normalized `matched_text` and `match_type` (`exact` or `approximate`). These are **possible mentions**, not proof that the input contains two separate delivery addresses. The caller must resolve the destination; the API does not automatically select the first mention for routing.
+
+For single-district decisions, the neural classifier must agree with a bundled offline geographic evidence index. Unsupported, shared, conflicting, foreign-country, disputed-postcode, or low-scoring inputs return `unknown` with a `reason`. This index uses exact names, postal codes, aliases, and bounded approximate district-name matching from the attributed sources; it is a supplemental guard, not a replacement for the neural classifier. It may reject real addresses absent from the sources or sharing a foreign country name; approximate matches and source records can be wrong. It cannot prove that an address exists or eliminate confident errors.
+
+For `unknown` and `multiple`, `confidence` is 0 to indicate no accepted single-district decision; it is not a calibrated probability that the address is invalid. `model_confidence` exposes the raw highest model softmax output for diagnostics and can be high even when the guard rejects it. The score for an accepted prediction is also not a guarantee of correctness.
+
+The built-in evidence index adds code and data to the native/WASM runtime and is not stored inside the model file. The benchmark table above describes the original release before this guard was added; current timings must be measured with the current binary. The new training generator uses three million examples and the additional attributed geographic snapshot; exact prior-release model reproduction requires the prior generator revision.
+
+### Experimental expanded-data model
+
+`models/Thikana-Base-v3.int8` and `models/Thikana-Base-v3.f32` are newly trained candidates using three million generated examples and the expanded geographic snapshot. To try the INT8 model explicitly:
+
+```bash
+cargo run --release --locked --bin thikana -- serve --model models/Thikana-Base-v3.int8 --port 8080
+```
+
+The new model and guard are experimental. On the 100-case development demo, they made no wrong accepted district assignments but rejected 19 of 80 known cases. A separate postal compilation is now part of the evidence index, so its test results are **not independent accuracy measurements**. Real-world accuracy and coverage are still unknown. See the [V3 report](docs/results.md#expanded-data-and-guarded-v3-experiment).
+
+The model's top-k `candidates`, `model_confidence`, and `unknown_probability` are raw neural outputs and can disagree with the geographic guard. The `districts` array reports detected text mentions, not verified delivery locations. In particular, a `multiple` response never selects the first district as the delivery district.

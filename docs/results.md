@@ -70,3 +70,21 @@ Rebranding changed the file header and metadata; learned weights were preserved.
 - Nano INT8: `6cc87dadc3367de222b95ea6436a4f9635f2bea737a7c61143cbee0c8381c300`
 
 The current model sizes and measured one-million-address benchmarks are in the README.
+
+## Expanded data and guarded V3 experiment
+
+`Thikana-Base-v3` is an experimental candidate trained from seed 4242 on three million synthetic examples for 20 epochs (60 million SGD example presentations), using 16,384 buckets and 48 embedding dimensions. Training loss decreased from 0.3326 to 0.0080. The training generator excludes exact normalized strings from the earlier held-out locality file; a separate scan found zero exact matches in the three million emitted examples. This does not prove isolation of related aliases, geographic families, or all augmentations.
+
+The current inference core adds a 10,465-entry evidence index built from the geographic sources, country-name checks, and conservative handling of four postal codes on which source datasets disagree. It also reports explicitly recognized district mentions in text order. This additional index contains geographic labels and is used to gate the neural prediction; it is not a purely neural prediction system. The old performance and accuracy tables above measured the earlier inference code without this guard.
+
+On the 100-case development demo, the new guarded model returned 61 correct district assignments, rejected 19 known examples, and rejected all 20 cases labeled Unknown (including multi-district cases that do not select a single district). This demo influenced earlier development and cannot estimate real-world accuracy. The result file is `evaluation/demo-100-v3-results.jsonl`. `রাজসাহি` is rejected due to model/evidence disagreement; `dhka rajshahi` returns two ordered mentions, without selecting a single delivery district.
+
+On 1,347 records from a separate postal compilation, V3 accepted 1,012 English thana-plus-postcode cases (75.13%), 1,096 Bengali cases (81.37%), and 1,230 postal-code-only cases (91.31%). **The postal codes and labels from this same compilation were incorporated into the geographic guard.** Consequently, agreement on these cases is not an independent accuracy or real-world precision estimate. The older Base model with the same new guard accepted 674, 841 and 6 cases respectively. The records are not customer addresses, and geographic sources also overlap.
+
+The synthetic Unknown smoke set contains 1,000 artificially constructed examples; all were rejected in the final run. This set was inspected during development and the country-name guard was added in response to its `rome italy` errors, so this is a development result, not a held-out unknown-detection score. A country-name match can also refer to a real Bangladeshi locality; the guard deliberately rejects rather than deciding the country. No verified real-customer test set or representative open-world evaluation was available. The model is not production-ready.
+
+On these overlapping, label-assisted sets, FP32 and INT8 decisions differed on 3/1,347 English, 1/1,347 Bengali, 2/1,347 postcode, and 0/1,000 synthetic Unknown examples. This is not sufficient to certify the quantization release gate.
+
+A local ARM64 MacBook Air M4 timing run of 100,000 warm calls over four short examples with the guarded V3 INT8 model measured 0.897398 seconds for the throughput loop, P50 13.084 µs, P95 17.708 µs, and P99 28.583 µs in a separate timing loop; cold model and index initialization was 2.212 ms. This is slower than the earlier unguarded model, and is not HTTP, real-world, sustained, or Cloudflare performance. Native/WASM decisions and mention lists matched on 103 development examples, with maximum reported probability difference 3e-8. Real customer accuracy, production calibration, current runtime memory, actual Cloudflare CPU, and wider platform performance remain unmeasured.
+
+SHA-256: V3 FP32 `cc191dfdae4ab81d92fb99c1d8165530c9e9bcd484b3fdbf0e84feca98de6f47`; V3 INT8 `a9983ac1d24dd115d0f3984ba77452437c22ee9f264e8af05b3779d4f30b2d03`; location evidence index `878de30b7f6a537ef1a001c42eef72ffd5c486b883da802880d2ccfe21b38011`; country index `73e7f06926b3f4aaf2daac3215eb88db7d8069abc80fe74898598ad7551f8223`.

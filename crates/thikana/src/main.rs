@@ -386,7 +386,7 @@ async fn main() -> Result<()> {
                 if e.label == 64 {
                     unknown_total += 1;
                 }
-                if p.status == "unknown" {
+                if p.status != "matched" {
                     unknown_pred += 1;
                     if e.label == 64 {
                         unknown_tp += 1;

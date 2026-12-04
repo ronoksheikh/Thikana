@@ -12,7 +12,8 @@ for (const [i, line] of lines.entries()) {
   });
   if (!response.ok) throw new Error(`HTTP ${response.status} for case ${i + 1}`);
   const prediction = await response.json();
-  const actual = prediction.status === "unknown" ? "Unknown" : prediction.district;
+  // Multiple district mentions are not accepted as a single courier district.
+  const actual = prediction.status === "matched" ? prediction.district : "Unknown";
   results.push({ case: i + 1, address, expected, actual, confidence: prediction.confidence, correct: expected === actual });
 }
 await Bun.write("evaluation/demo-100-results.jsonl", results.map(r => JSON.stringify(r)).join("\n") + "\n");
